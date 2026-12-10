@@ -1,5 +1,6 @@
 ---
 title: MoeRain EFI Loader
+repository: EastCation/moerain-ovmf
 description: 基于 EDK II OVMF 的 QEMU x86-64 UEFI 固件，带有复古风格的 POST 界面。
 date: 2026-12-05T02:48:45Z
 categories: [模拟器与虚拟化]

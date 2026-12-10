@@ -1,5 +1,6 @@
 ---
 title: 生存要素 · Survival Elements
+repository: EastCation/survival-elements
 description: 为 Minecraft 的生存模式加入温湿度、理智、幸运和倒树等机制，支持 Fabric 与 NeoForge。
 date: 2026-12-06T11:22:56Z
 categories: [Minecraft]

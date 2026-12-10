@@ -1,5 +1,6 @@
 ---
 title: MoeRain C-KT600L
+repository: EastCation/qemu-kt600
 description: 在 QEMU 中模拟 VIA KT600 与 VT8237 的个人分支。
 date: 2026-12-04T13:16:27Z
 categories: [模拟器与虚拟化]

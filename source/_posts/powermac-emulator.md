@@ -1,5 +1,6 @@
 ---
 title: PowerMacEmulator
+repository: EastCation/PowerMacEmulator
 description: 基于 DingusPPC 的 Power Macintosh 模拟器图形前端，使用 Qt 6，提供 Windows 发布版。
 date: 2026-11-24T10:52:01Z
 categories: [模拟器与虚拟化]

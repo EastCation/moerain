@@ -1,5 +1,6 @@
 ---
 title: NES Emulator
+repository: EastCation/NES-Emulator
 description: 使用 Rust 编写的 NES 游戏机模拟器。
 date: 2026-10-26T04:36:24Z
 categories: [模拟器与虚拟化]

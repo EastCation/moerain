@@ -1,5 +1,6 @@
 ---
 title: 沙雕翻译包社区版
+repository: EastCation/StupidMC-Translate
 description: Minecraft 的社区翻译资源包，并有配套模组、数据包和更新器。
 date: 2024-08-17T11:55:00Z
 categories: [Minecraft]

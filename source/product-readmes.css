@@ -1,0 +1,17 @@
+.product-readme {
+  margin-top: 1.75rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--line);
+}
+
+.product-readme-origin {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.product-readme img {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.product-readme summary { cursor: pointer; }

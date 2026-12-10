@@ -1,5 +1,6 @@
 ---
 title: Celestia's Setting Screen
+repository: EastCation/celestias-setting-screen
 description: 为 Fabric 和 NeoForge 模组提供可复用侧栏设置界面的客户端库。
 date: 2026-12-08T17:02:32Z
 categories: [Minecraft]

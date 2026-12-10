@@ -1,5 +1,6 @@
 ---
 title: Hexo Theme Quadimension
+repository: EastCation/Hexo-Quadimension
 description: 受 2018 年星尘官网存档启发的黑金 Hexo 主题，也是本站使用的主题。
 date: 2026-12-10T06:22:48Z
 categories: [软件与主题]

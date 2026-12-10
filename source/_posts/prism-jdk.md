@@ -1,5 +1,6 @@
 ---
 title: PRISM JDK
+repository: EastCation/PRISM-JDK
 description: 面向 Minecraft 运行场景优化的 JDK 21 项目。
 date: 2026-11-09T16:45:05Z
 categories: [Minecraft]

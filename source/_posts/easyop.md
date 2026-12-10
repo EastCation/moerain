@@ -1,5 +1,6 @@
 ---
 title: EasyOP
+repository: EastCation/EasyOP
 description: 在 Minecraft 内为拥有 OP 权限的玩家提供管理面板。
 date: 2026-10-26T04:37:46Z
 categories: [Minecraft]

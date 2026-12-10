@@ -1,5 +1,6 @@
 ---
 title: RV350 Longhorn XPDM 驱动
+repository: EastCation/rv350-longhorn4074-xpdm
 description: 为 Windows Longhorn 4074 中模拟的 ATI RV350 提供 XPDM 显示驱动。
 date: 2026-11-28T16:38:51Z
 categories: [模拟器与虚拟化]

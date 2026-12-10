@@ -1,5 +1,6 @@
 ---
 title: Starmoeium
+repository: EastCation/Starmoeium
 description: 用 Java 开发的定轨下落式音乐游戏。
 date: 2024-09-03T12:26:31Z
 categories: [音频与音游]

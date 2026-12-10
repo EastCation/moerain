@@ -1,5 +1,7 @@
 ---
 title: LinuxSSH-MC
+repository: EastCation/LinuxSSH-MC
+readme_path: docs/zh/README.MD
 description: 为 Minecraft 提供类似终端的界面，通过 SSH 连接 Linux 服务器。
 date: 2026-10-27T15:17:16Z
 categories: [Minecraft]

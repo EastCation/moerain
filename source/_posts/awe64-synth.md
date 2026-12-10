@@ -1,5 +1,6 @@
 ---
 title: AWE64-Synth
+repository: EastCation/AWE64-Synth
 description: Windows 虚拟 MIDI 输出设备，支持 AWE64、OPL3、SoundFont 和 VST2。
 date: 2026-12-02T03:13:34Z
 categories: [音频与音游]

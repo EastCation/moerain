@@ -1,5 +1,6 @@
 ---
 title: 星雨引擎 · StaRain Engine
+repository: EastCation/StaRain-Engine
 description: 面向 Phi 谱面的音游模拟器核心，在 pygros 的基础上开发。
 date: 2024-10-19T01:10:56Z
 categories: [音频与音游]

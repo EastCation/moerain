@@ -1,5 +1,6 @@
 ---
 title: CustomToast
+repository: EastCation/CustomToast
 description: 通过命令和配置在 Minecraft 中创建自定义弹出提示。
 date: 2026-10-26T04:38:05Z
 categories: [Minecraft]

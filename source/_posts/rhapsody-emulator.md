@@ -1,5 +1,6 @@
 ---
 title: Rhapsody Emulator
+repository: EastCation/Rhapsody-Emulator
 description: 面向 PowerPC 版 Rhapsody DR1 的模拟器前端，使用 DingusPPC 作为模拟核心。
 date: 2026-12-01T08:59:23Z
 categories: [模拟器与虚拟化]

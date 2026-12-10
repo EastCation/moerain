@@ -1,5 +1,6 @@
 ---
 title: VisualMIDI
+repository: EastCation/VisualMIDI
 description: 用于 MIDI 轨道波形可视化的音频软件，支持选择输出设备和音色库。
 date: 2026-10-26T04:38:36Z
 categories: [音频与音游]

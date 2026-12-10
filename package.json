@@ -5,7 +5,8 @@
   "description": "萌雨社产品目录",
   "scripts": {
     "build": "hexo generate --bail",
-    "dev": "hexo server"
+    "dev": "hexo server",
+    "sync:readmes": "node tools/sync-readmes.cjs"
   },
   "engines": {
     "node": ">=20.19.0"
@@ -21,5 +22,9 @@
     "hexo-renderer-ejs": "^2.0.0",
     "hexo-renderer-marked": "^7.0.1",
     "hexo-server": "^3.0.0"
+  },
+  "devDependencies": {
+    "hexo-front-matter": "4.2.1",
+    "jsdom": "25.0.1"
   }
 }

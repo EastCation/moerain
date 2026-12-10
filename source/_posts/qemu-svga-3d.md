@@ -1,5 +1,6 @@
 ---
 title: QEMU-SVGA 3D
+repository: EastCation/qemu-svga-3d
 description: 面向 QEMU 的虚拟 3D 显示设备，以及 Windows Longhorn 4074 和 5219 的 XPDM 驱动。
 date: 2026-11-04T06:37:32Z
 categories: [模拟器与虚拟化]
