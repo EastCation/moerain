@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 550">
+  <defs>
+    <linearGradient id="space">
+      <stop stop-color="#11111b"/>
+      <stop offset=".55" stop-color="#23213d"/>
+      <stop offset="1" stop-color="#181527"/>
+    </linearGradient>
+    <radialGradient id="nebula" gradientTransform="rotate(27 .5 .5)">
+      <stop stop-color="#9371df" stop-opacity=".68"/>
+      <stop offset=".58" stop-color="#534a9b" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#2f2857" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planet" cx=".31" cy=".23" r=".8">
+      <stop stop-color="#e1defe"/>
+      <stop offset=".34" stop-color="#a19bdf"/>
+      <stop offset=".68" stop-color="#535296"/>
+      <stop offset="1" stop-color="#211c46"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".18" y1="0" x2=".83" y2="1">
+      <stop stop-color="#eff0ff"/>
+      <stop offset=".55" stop-color="#a39cfa" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#8f7abe" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1=".35" x2="1" y2=".7">
+      <stop stop-color="#b598ec" stop-opacity=".1"/>
+      <stop offset=".35" stop-color="#d2c0ff" stop-opacity=".75"/>
+      <stop offset=".65" stop-color="#fee5a3" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#c0935d" stop-opacity=".3"/>
+    </linearGradient>
+    <pattern id="dust" width="233" height="173" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
+      <g fill="#e1dcfa">
+        <circle cx="9" cy="54" r=".8" opacity=".56"/><circle cx="34" cy="148" r=".7" opacity=".35"/>
+        <circle cx="60" cy="32" r="1" opacity=".46"/><circle cx="80" cy="123" r=".65" opacity=".6"/>
+        <circle cx="106" cy="71" r="1.4" opacity=".5"/><circle cx="133" cy="162" r=".8" opacity=".38"/>
+        <circle cx="150" cy="14" r=".7" opacity=".58"/><circle cx="177" cy="95" r=".85" opacity=".45"/>
+        <circle cx="205" cy="44" r="1" opacity=".28"/><circle cx="213" cy="134" r="1.15" opacity=".45"/>
+      </g>
+    </pattern>
+    <clipPath id="globe"><circle cx="1282" cy="261" r="169"/></clipPath>
+    <filter id="blur" x="-20%" y="-35%" width="140%" height="170%"><feGaussianBlur stdDeviation="23"/></filter>
+    <path id="spark" d="M0-12C1-4 4-1 12 0 4 1 1 4 0 12-1 4-4 1-12 0-4-1-1-4 0-12Z"/>
+  </defs>
+
+  <path fill="url(#space)" d="M0 0h1920v550H0z"/>
+  <ellipse cx="1333" cy="288" rx="601" ry="352" fill="url(#nebula)"/>
+  <ellipse cx="870" cy="526" rx="726" ry="179" fill="url(#nebula)" opacity=".5"/>
+  <path d="M663 515C922 403 1062 73 1448 86c209 7 327 137 493 116" fill="none" stroke="#6f67c1" stroke-width="43" opacity=".15" filter="url(#blur)"/>
+  <path d="M964 507c269-181 466-80 731-275 97-71 150-158 217-203" fill="none" stroke="#8989e2" stroke-width="16" opacity=".16" filter="url(#blur)"/>
+  <path fill="url(#dust)" opacity=".82" d="M0 0h1920v550H0z"/>
+
+  <g fill="none" stroke="#a486cc" opacity=".24">
+    <path d="M755 255C953 32 1348-68 1549 14s161 330-173 451c-209 76-414 80-563 39" stroke-dasharray="2 7"/>
+    <path d="M969 81c223-86 454-46 677 54 206 91 143 221-69 279-212 57-506 31-710-61"/>
+    <path d="m1540 449 69-40 113 16 52-48 72 11m-1167-247 75 16 50-38 78 23"/>
+  </g>
+
+  <g fill="none" stroke="url(#ring)" transform="translate(1282 262) rotate(-17)">
+    <ellipse rx="439" ry="121" stroke-width="1.3"/>
+    <ellipse rx="410" ry="105" opacity=".46"/>
+    <ellipse rx="372" ry="91" stroke-width="16" opacity=".15"/>
+    <ellipse rx="387" ry="99" stroke-dasharray="2 6" opacity=".7"/>
+    <ellipse rx="325" ry="79" stroke-width="1.4" opacity=".65"/>
+  </g>
+
+  <circle cx="1282" cy="261" r="174" fill="none" stroke="#b2aadd" opacity=".2"/>
+  <circle cx="1282" cy="261" r="169" fill="url(#planet)"/>
+  <g clip-path="url(#globe)">
+    <path d="M1078 175c129-81 176 16 349-124l45 88c-176 124-248 51-390 124Z" fill="#e1d6ff" opacity=".41"/>
+    <path d="M1090 250c198-115 204 45 403-113l6 40c-181 138-293 35-404 111Z" fill="#c2c0f3" opacity=".48"/>
+    <path d="M1096 294c177-115 235 44 401-137l10 48c-126 163-293 111-390 190Z" fill="#8580c8" opacity=".42"/>
+    <path d="M1115 393c160-111 240-27 360-162l-7 87c-57 69-167 60-311 129Z" fill="#433f87" opacity=".54"/>
+    <path d="M1124 411c167-74 274-55 363-172l15 36c-103 160-245 111-356 192Z" fill="#2a285f" opacity=".54"/>
+    <path d="M1104 191c133-83 168-12 302-105M1095 268c124-82 218-3 365-108M1109 341c136-92 207-34 317-115M1150 410c111-70 180-49 265-124" fill="none" stroke="#e4ddff" stroke-opacity=".39" stroke-width="1.3"/>
+    <path d="M1152 111l109-16 73 63-81 71-92-19Z" fill="#e6ddff" opacity=".1"/>
+    <path d="m1334 158 100-30 25 94-94 32-112-25ZM1176 305l77-76 112 25-28 110-146 27Z" fill="#b8aff3" opacity=".09"/>
+  </g>
+  <circle cx="1282" cy="261" r="168.5" fill="none" stroke="url(#rim)" stroke-width="2"/>
+  <g transform="translate(1282 262) rotate(-17)" fill="none" stroke="url(#ring)">
+    <path d="M-439 0a439 121 0 0 0 878 0" stroke-width="1.5"/>
+    <path d="M-410 0a410 105 0 0 0 820 0M-325 0a325 79 0 0 0 650 0" stroke-width="1.15"/>
+    <path d="M-372 0a372 91 0 0 0 744 0" opacity=".27" stroke-width="15"/>
+    <path d="M-387 0a387 99 0 0 0 774 0" stroke-dasharray="2 4" opacity=".92"/>
+  </g>
+
+  <g fill="#f8e1a4">
+    <use href="#spark" x="927" y="134"/><use href="#spark" x="1673" y="116"/>
+    <use href="#spark" transform="translate(1585 358) scale(1.25)"/>
+    <use href="#spark" transform="translate(1074 430) scale(.7)"/>
+    <use href="#spark" transform="translate(1818 247) scale(.56)"/>
+    <use href="#spark" transform="translate(714 87) scale(.34)" opacity=".55"/>
+    <circle cx="987" cy="200" r="2.2"/><circle cx="1472" cy="48" r="1.6"/>
+    <circle cx="1742" cy="314" r="2.5" opacity=".7"/><circle cx="1609" cy="409" r="2.7"/>
+    <circle cx="1722" cy="425" r="2"/><circle cx="1774" cy="377" r="1.9" opacity=".7"/>
+    <circle cx="1846" cy="388" r="1.5"/><circle cx="881" cy="495" r="2.2" opacity=".6"/>
+  </g>
+  <g fill="#c6c3fa">
+    <use href="#spark" transform="translate(1463 83) scale(.65)"/>
+    <use href="#spark" transform="translate(1507 475) scale(.62)"/>
+    <use href="#spark" transform="translate(836 334) scale(.53)"/>
+    <circle cx="966" cy="382" r="3.3" fill="#e8dcff"/>
+    <circle cx="1711" cy="189" r="10.5" fill="#aca0d5"/>
+    <path d="M1712 178.5a10.5 10.5 0 0 0 0 21c-6-1-10-7-8-13 1-4 4-7 8-8Z" fill="#ebdeff"/>
+  </g>
+</svg>

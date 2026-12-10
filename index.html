@@ -1,470 +1,288 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>萌雨社 - MoeRain Software Developments</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.2/pixi.min.js"></script>
-    <link href="https://unpkg.com/splitting@1.0.6/dist/splitting.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Noto Sans SC', sans-serif;
-            background: linear-gradient(135deg, #1a1f3a 0%, #2d3561 50%, #1a1f3a 100%);
-            min-height: 100vh;
-            color: #ffffff;
-            overflow-x: hidden;
-        }
-
-        /* Aero Glass Effect */
-        .aero-glass {
-            background: rgba(15, 20, 30, 0.25);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-        }
-
-        /* macOS Style Cards */
-        .mac-card {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 16px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .mac-card:hover {
-            transform: translateY(-8px) rotateX(5deg);
-            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
-            border-color: rgba(0, 212, 255, 0.3);
-            background: rgba(255, 255, 255, 0.12);
-        }
-
-        /* Gradient Text */
-        .gradient-text {
-            background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Glow Effect */
-        .glow {
-            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
-        }
-
-        /* Hero Background */
-        .hero-bg {
-            background: url('resources/background.png') center/cover no-repeat;
-            position: relative;
-        }
-
-        .hero-bg::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(26, 31, 58, 0.7) 0%, rgba(45, 53, 97, 0.5) 100%);
-        }
-
-        /* Dock Navigation */
-        .dock {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-            display: flex;
-            gap: 12px;
-            padding: 12px 24px;
-            border-radius: 24px;
-            background: rgba(15, 20, 30, 0.8);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-        }
-
-        .dock-item {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 20px;
-        }
-
-        .dock-item:hover {
-            transform: scale(1.2) translateY(-4px);
-            background: rgba(0, 212, 255, 0.2);
-            border-color: rgba(0, 212, 255, 0.4);
-            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.3);
-        }
-
-        .dock-item.active {
-            background: rgba(0, 212, 255, 0.3);
-            border-color: rgba(0, 212, 255, 0.6);
-        }
-
-        /* Project Cards */
-        .project-card {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .project-card:hover::before {
-            opacity: 1;
-        }
-
-        /* Animations */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .floating {
-            animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
-            50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
-        }
-
-        .pulse-glow {
-            animation: pulse-glow 2s ease-in-out infinite;
-        }
-
-        /* Scroll Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* Stats Counter */
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 900;
-            color: #00d4ff;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .dock {
-                bottom: 10px;
-                padding: 8px 16px;
-                gap: 8px;
-            }
-            
-            .dock-item {
-                width: 40px;
-                height: 40px;
-                font-size: 16px;
-            }
-
-            .stat-number {
-                font-size: 2rem;
-            }
-        }
-
-        /* Loading Animation */
-        .loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #1a1f3a 0%, #2d3561 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            transition: opacity 0.5s ease;
-        }
-
-        .loader.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .loader-content {
-            text-align: center;
-        }
-
-        .loader-logo {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 20px;
-            background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            color: white;
-            animation: pulse-glow 2s ease-in-out infinite;
-        }
-    </style>
-</head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#222222">
+  <title>萌雨社</title>
+  
+    <meta name="description" content="萌雨社的 GitHub 产品目录，收录模拟器、虚拟化工具、Minecraft 项目、音频软件及开发工具。">
+  
+  
+    <link rel="icon" href="/quadimension/images/star.svg">
+  
+  <link rel="stylesheet" href="/quadimension/theme.css">
+  <script src="/quadimension/theme.js" defer></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
 <body>
-    <!-- Loading Screen -->
-    <div class="loader" id="loader">
-        <div class="loader-content">
-            <div class="loader-logo">⏳</div>
-            <h2 class="gradient-text text-xl font-bold">MoeRain Software Developments</h2>
-            <p class="text-sm text-gray-300 mt-2">加载中...</p>
-        </div>
-    </div>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      
+        <img class="brand-star" src="/quadimension/images/star.svg" width="30" height="30" alt="">
+        <span>萌雨社</span>
+      
+    </a>
+    
+      <button class="menu-toggle" type="button" aria-label="网站导航" aria-expanded="false" aria-controls="site-menu" hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav id="site-menu" class="site-menu" aria-label="网站导航">
+        <ul>
+          
+            <li>
+              <a href="/" aria-current="page">
+                <span>首页</span>
+                <small>Index</small>
+              </a>
+            </li>
+          
+            <li>
+              <a href="/#featured">
+                <span>精选产品</span>
+                <small>Featured</small>
+              </a>
+            </li>
+          
+            <li>
+              <a href="/products/">
+                <span>产品目录</span>
+                <small>Products</small>
+              </a>
+            </li>
+          
+            <li>
+              <a target="_blank" rel="noopener" href="https://github.com/EastCation?tab=repositories">
+                <span>GitHub</span>
+                <small>Repositories</small>
+              </a>
+            </li>
+          
+        </ul>
+      </nav>
+    
+  </div>
+</header>
 
-    <!-- Navigation -->
-    <nav class="fixed top-0 left-0 right-0 z-50 aero-glass">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-4">
-                    <img src="resources/logo.png" alt="萌雨社Logo" class="w-10 h-10 rounded-lg">
-                    <h1 class="text-xl font-bold gradient-text">萌雨社</h1>
-                </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="index.html" class="text-white hover:text-cyan-400 transition-colors active">首页</a>
-                    <a href="projects.html" class="text-white hover:text-cyan-400 transition-colors">项目</a>
-                    <a href="docs.html" class="text-white hover:text-cyan-400 transition-colors">文档</a>
-                    <a href="about.html" class="text-white hover:text-cyan-400 transition-colors">关于</a>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <div class="relative">
-                        <input type="text" placeholder="搜索..." class="bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-cyan-400 transition-colors">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </nav>
+  <main id="main-content" tabindex="-1">
+    
+<h1 class="sr-only">萌雨社</h1>
 
-    <!-- Hero Section -->
-    <section class="hero-bg min-h-screen flex items-center justify-center relative">
-        <div class="container mx-auto px-6 text-center relative z-10">
-            <div class="floating">
-                <img src="resources/logo.png" alt="萌雨社Logo" class="w-32 h-32 mx-auto mb-8 rounded-2xl pulse-glow">
+
+  <section class="carousel carousel-captioned carousel-default" aria-label="首页轮播" data-interval="6500">
+    
+      <div class="carousel-slide">
+        <div class="slide-frame">
+          <img src="/quadimension/images/orbits.svg" alt="" fetchpriority="high">
+          
+            <div class="slide-overlay">
+              <div class="slide-copy wrap">
+                <p class="slide-label"><span aria-hidden="true">✦</span> 01 / ORBITAL</p>
+                <p class="slide-title">萌雨社</p>
+                <p class="slide-subtitle">独立软件、复古计算与 Minecraft 创作</p>
+              </div>
             </div>
-            <h1 class="text-6xl md:text-8xl font-black mb-6" data-splitting>萌雨社</h1>
-            <div class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed hero-description">
-    创意开发 · 游戏制作 · 翻译分享
-    <div class="logo-hint mt-4 text-lg">
-        <span class="text-white/40 italic">Hint:</span> 
-        <span id="logo" class="text-cyan-400 font-medium"></span>
-    </div>
+          
+        </div>
+      </div>
+    
+      <div class="carousel-slide" hidden>
+        <a class="slide-frame" href="/#news">
+          <img src="/quadimension/images/tides.svg" alt="" loading="lazy">
+          
+            <div class="slide-overlay">
+              <div class="slide-copy wrap">
+                <p class="slide-label"><span aria-hidden="true">✦</span> 02 / SIGNAL</p>
+                <p class="slide-title">产品速览</p>
+                <p class="slide-subtitle">Catalog</p>
+              </div>
+            </div>
+          
+        </a>
+      </div>
+    
+    
+      <div class="carousel-controls" hidden>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="上一张">‹</button>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="下一张">›</button>
+        <div class="carousel-dots">
+          
+            <button type="button" aria-label="查看第 1 张" aria-current="true"></button>
+          
+            <button type="button" aria-label="查看第 2 张"></button>
+          
+        </div>
+        
+          <button class="carousel-toggle" type="button" aria-label="暂停轮播" data-pause="暂停轮播" data-play="播放轮播">
+            <span class="pause-icon" aria-hidden="true">Ⅱ</span>
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </button>
+        
+        <span class="sr-only carousel-status" aria-live="polite"></span>
+      </div>
+    
+  </section>
+
+
+<div class="wrap home-content">
+  
+    <section id="featured" class="home-section" aria-labelledby="featured-title">
+      <header class="section-heading">
+  <div class="section-heading-row">
+    <h2 id="featured-title">
+      <img src="/quadimension/images/star.svg" width="22" height="22" alt="">
+      <span>精选产品 <small>Featured</small></span>
+    </h2>
+    <a class="more-link" href="/products/" aria-label="精选产品 · More">MORE <span aria-hidden="true">››</span></a>
+  </div>
+  <div class="section-rule" aria-hidden="true">
+    <span class="rule-end"></span><span class="rule-line"></span>
+    
+      <svg viewBox="0 0 28 12" width="28" height="12"><path fill="currentColor" d="M14 11 8.5 5.9C5.4 3 9.4-1.4 12.4 1.5L14 3l1.6-1.5C18.6-1.4 22.6 3 19.5 5.9Z"/></svg>
+    
+    <span class="rule-line"></span><span class="rule-end"></span>
+  </div>
+</header>
+
+      <div class="featured-grid">
+        
+          <article class="feature-card">
+            <a href="/products/survival-elements/">
+              <div class="feature-image">
+                <img src="/images/products/survival-elements.svg" alt="" loading="lazy">
+              </div>
+              <h3>生存要素 · Survival Elements</h3>
+            </a>
+            <p>为 Minecraft 的生存模式加入温湿度、理智、幸运和倒树等机制，支持 Fabric 与 NeoForge。</p>
+          </article>
+        
+          <article class="feature-card">
+            <a href="/products/awe64-synth/">
+              <div class="feature-image">
+                <img src="/images/products/awe64-synth.svg" alt="" loading="lazy">
+              </div>
+              <h3>AWE64-Synth</h3>
+            </a>
+            <p>Windows 虚拟 MIDI 输出设备，支持 AWE64、OPL3、SoundFont 和 VST2。</p>
+          </article>
+        
+          <article class="feature-card">
+            <a href="/products/powermac-emulator/">
+              <div class="feature-image">
+                <img src="/images/products/powermac-emulator.svg" alt="" loading="lazy">
+              </div>
+              <h3>PowerMacEmulator</h3>
+            </a>
+            <p>基于 DingusPPC 的 Power Macintosh 模拟器图形前端，使用 Qt 6，提供 Windows 发布版。</p>
+          </article>
+        
+      </div>
+    </section>
+  
+
+  <section id="news" class="home-section" aria-labelledby="news-title">
+    <header class="section-heading">
+  <div class="section-heading-row">
+    <h2 id="news-title">
+      <img src="/quadimension/images/star.svg" width="22" height="22" alt="">
+      <span>产品速览 <small>Catalog</small></span>
+    </h2>
+    <a class="more-link" href="/products/" aria-label="产品速览 · More">MORE <span aria-hidden="true">››</span></a>
+  </div>
+  <div class="section-rule" aria-hidden="true">
+    <span class="rule-end"></span><span class="rule-line"></span>
+    
+      <svg viewBox="0 0 28 12" width="28" height="12"><path fill="none" stroke="currentColor" d="M0 6h6l3-5 4 10 4-8 2 3h9"/></svg>
+    
+    <span class="rule-line"></span><span class="rule-end"></span>
+  </div>
+</header>
+
+    
+      <div class="news-grid news-with-cover">
+        
+          <a class="news-cover" href="/products/survival-elements/" aria-label="生存要素 · Survival Elements">
+            <img src="/images/products/survival-elements.svg" alt="" loading="lazy">
+          </a>
+        
+        <ul class="news-list">
+          
+            <li>
+              <span class="news-star" aria-hidden="true">✦</span>
+              <a href="/products/survival-elements/">生存要素 · Survival Elements</a>
+              
+            </li>
+          
+            <li>
+              <span class="news-star" aria-hidden="true">✦</span>
+              <a href="/products/awe64-synth/">AWE64-Synth</a>
+              
+            </li>
+          
+            <li>
+              <span class="news-star" aria-hidden="true">✦</span>
+              <a href="/products/powermac-emulator/">PowerMacEmulator</a>
+              
+            </li>
+          
+            <li>
+              <span class="news-star" aria-hidden="true">✦</span>
+              <a href="/products/hexo-quadimension/">Hexo Theme Quadimension</a>
+              
+            </li>
+          
+            <li>
+              <span class="news-star" aria-hidden="true">✦</span>
+              <a href="/products/celestias-setting-screen/">Celestia&#39;s Setting Screen</a>
+              
+            </li>
+          
+            <li>
+              <span class="news-star" aria-hidden="true">✦</span>
+              <a href="/products/moerain-ovmf/">MoeRain EFI Loader</a>
+              
+            </li>
+          
+            <li>
+              <span class="news-star" aria-hidden="true">✦</span>
+              <a href="/products/qemu-kt600/">MoeRain C-KT600L</a>
+              
+            </li>
+          
+            <li>
+              <span class="news-star" aria-hidden="true">✦</span>
+              <a href="/products/rhapsody-emulator/">Rhapsody Emulator</a>
+              
+            </li>
+          
+        </ul>
+      </div>
+    
+    
+  <nav class="pagination" aria-label="分页">
+    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><a class="extend next" rel="next" href="/page/2/">下一页</a>
+  </nav>
+
+
+  </section>
 </div>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="projects.html" class="bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-600 hover:to-purple-700 px-8 py-4 rounded-xl font-semibold transition-all transform hover:scale-105 hover:shadow-lg">
-                    查看项目
-                </a>
-                <a href="about.html" class="border border-white/30 hover:border-cyan-400 px-8 py-4 rounded-xl font-semibold transition-all hover:bg-white/10">
-                    了解更多
-                </a>
-            </div>
-        </div>
 
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
-                <div class="w-1 h-3 bg-white/50 rounded-full mt-2 animate-pulse"></div>
-            </div>
-        </div>
-    </section>
+  </main>
+  <footer class="site-footer">
+  <img src="/quadimension/images/star.svg" width="16" height="16" alt="">
+  <p>萌雨社 · MoeRain Software Developments</p>
+  
+    <ul>
+      
+        <li><a target="_blank" rel="noopener" href="https://github.com/EastCation">GitHub</a></li>
+      
+        <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/Hexo-Quadimension">Quadimension 主题</a></li>
+      
+    </ul>
+  
+</footer>
 
-    <!-- Projects Preview Section -->
-    <section class="py-20 relative">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16 reveal">
-                <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-6">精选项目</h2>
-                <p class="text-xl text-gray-300 max-w-2xl mx-auto">探索我们的创意作品，从游戏开发到翻译项目</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-                <!-- Project 1: Starry Engine -->
-                <div class="mac-card project-card p-6 reveal" style="animation-delay: 0.1s">
-                    <div class="aspect-video bg-gradient-to-br from-cyan-500/20 to-purple-600/20 rounded-lg mb-6 overflow-hidden">
-                        <img src="resources/StaRain-Engine.png" alt="星雨引擎" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-xl font-bold text-cyan-400">星雨引擎</h3>
-                        <span class="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full text-sm">游戏</span>
-                    </div>
-                    <p class="text-gray-300 mb-4">纯Python的Phigros模拟器，即将重制</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-sm text-gray-400">版本: 2.0 (开发中)</span>
-                        <button class="text-cyan-400 hover:text-cyan-300 transition-colors">了解更多 →</button>
-                    </div>
-                </div>
-
-                <!-- Project 2: Minecaea -->
-                <div class="mac-card project-card p-6 reveal" style="animation-delay: 0.2s">
-                    <div class="aspect-video bg-gradient-to-br from-green-500/20 to-blue-600/20 rounded-lg mb-6 overflow-hidden">
-                        <img src="resources/minecaea.png" alt="Minecaea" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-xl font-bold text-green-400">Minecaea</h3>
-                        <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-sm">游戏</span>
-                    </div>
-                    <p class="text-gray-300 mb-4">什么？这不是Arcaea，这也不是Minecraft！</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-sm text-gray-400">版本: 3.51 最新</span>
-                        <button class="text-green-400 hover:text-green-300 transition-colors">了解更多 →</button>
-                    </div>
-                </div>
-
-                <!-- Project 3: StupidMC -->
-                <div class="mac-card project-card p-6 reveal" style="animation-delay: 0.3s">
-                    <div class="aspect-video bg-gradient-to-br from-purple-500/20 to-pink-600/20 rounded-lg mb-6 overflow-hidden">
-                        <img src="resources/stupidmc.png" alt="StupidMC" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-xl font-bold text-purple-400">StupidMC Series</h3>
-                        <span class="bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full text-sm">翻译</span>
-                    </div>
-                    <p class="text-gray-300 mb-4">沙雕翻译系列，做最独特的翻译！</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-sm text-gray-400">版本: 1.21.4</span>
-                        <button class="text-purple-400 hover:text-purple-300 transition-colors">了解更多 →</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="text-center">
-                <a href="projects.html" class="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 border border-white/20 hover:border-cyan-400 px-6 py-3 rounded-lg transition-all">
-                    <span>查看所有项目</span>
-                    <span>→</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="py-20 relative">
-        <div class="container mx-auto px-6">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-                <div class="text-center reveal">
-                    <div class="stat-number" data-count="3">0</div>
-                    <p class="text-gray-400 mt-2">活跃项目</p>
-                </div>
-                <div class="text-center reveal">
-                    <div class="stat-number" data-count="500">0</div>
-                    <p class="text-gray-400 mt-2">下载量</p>
-                </div>
-                <div class="text-center reveal">
-                    <div class="stat-number" data-count="3">0</div>
-                    <p class="text-gray-400 mt-2">团队成员</p>
-                </div>
-                <div class="text-center reveal">
-                    <div class="stat-number" data-count="2">0</div>
-                    <p class="text-gray-400 mt-2">年经验</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- News Section -->
-    <section class="py-20 relative">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16 reveal">
-                <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-6">最新动态</h2>
-                <p class="text-xl text-gray-300">了解我们的最新进展和更新</p>
-            </div>
-
-            <div class="max-w-4xl mx-auto space-y-6">
-                <div class="mac-card p-6 reveal flex items-center justify-between">
-                    <div>
-                        <h3 class="text-lg font-semibold text-white mb-2">沙雕翻译包1.21.4发布！</h3>
-                        <p class="text-gray-400 text-sm">2024-10-08</p>
-                    </div>
-                    <span class="bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full text-sm">翻译</span>
-                </div>
-
-                <div class="mac-card p-6 reveal flex items-center justify-between">
-                    <div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Minecaea 3.51发布，白犬酱参上！</h3>
-                        <p class="text-gray-400 text-sm">2024-11-12</p>
-                    </div>
-                    <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-sm">游戏</span>
-                </div>
-
-                <div class="mac-card p-6 reveal flex items-center justify-between">
-                    <div>
-                        <h3 class="text-lg font-semibold text-white mb-2">萌雨社已从休眠状态恢复</h3>
-                        <p class="text-gray-400 text-sm">2024-11-06</p>
-                    </div>
-                    <span class="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full text-sm">公告</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-     <footer class="py-12 relative">
-        <div class="container mx-auto px-6 text-center">
-            <div class="flex items-center justify-center space-x-4 mb-6">
-                <img src="resources/logo.png" alt="萌雨社Logo" class="w-8 h-8 rounded">
-                <span class="text-lg font-semibold gradient-text">萌雨社</span>
-            </div>
-            <p class="text-gray-400 mb-4">辉夜萌雨软件开发社 / 暖日明曦开发团队</p>
-            <p class="text-gray-500 text-sm">
-                © 2024 萌雨社. 本作品采用知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议进行许可
-            </p>
-            <div class="flex justify-center space-x-6 mt-6">
-                <a href="mailto:starmoe@moerain.cn" class="text-gray-400 hover:text-cyan-400 transition-colors">邮箱</a>
-                <a href="https://space.bilibili.com/396028989" class="text-gray-400 hover:text-cyan-400 transition-colors">哔哩哔哩</a>
-                <a href="https://jq.qq.com/?_wv=1027&k=5C6PGfB" class="text-gray-400 hover:text-cyan-400 transition-colors">QQ群</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Dock Navigation -->
-    <nav class="dock">
-        <a href="index.html" class="dock-item active" title="首页">🏠</a>
-        <a href="projects.html" class="dock-item" title="项目">🎮</a>
-        <a href="docs.html" class="dock-item" title="文档">📚</a>
-        <a href="about.html" class="dock-item" title="关于">👥</a>
-    </nav>
-
-    <script src="main.js"></script>
 </body>
 </html>
