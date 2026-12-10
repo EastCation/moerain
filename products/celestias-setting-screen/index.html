@@ -13,7 +13,7 @@
   
   <link rel="stylesheet" href="/quadimension/theme.css">
   <script src="/quadimension/theme.js" defer></script>
-<meta name="generator" content="Hexo 8.1.2"></head>
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/product-readmes.css"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
   
@@ -97,7 +97,106 @@
 <ul>
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/celestias-setting-screen">GitHub 仓库</a></li>
 </ul>
-</div>
+
+<article class="product-readme" aria-label="项目 README"><p class="product-readme-origin"><a target="_blank" rel="noopener" href="https://github.com/EastCation/celestias-setting-screen/blob/master/README.md">在 GitHub 查看 README</a></p><div class="markdown-heading" dir="auto"><h2 id="user-content-celestias-setting-screen" dir="auto">Celestia's Setting Screen</h2></div>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/EastCation/celestias-setting-screen/blob/master/common/src/main/resources/assets/celestias_setting_screen/icon.png"><img src="https://raw.githubusercontent.com/EastCation/celestias-setting-screen/master/common/src/main/resources/assets/celestias_setting_screen/icon.png" width="128" alt="Celestia's Setting Screen logo" style="max-width: 100%;" loading="lazy"></a>
+</p>
+<p align="center" dir="auto">
+  面向 Minecraft <b>26.3</b> 的设置界面前置库，同时支持 <b>Fabric</b> 与 <b>NeoForge</b>。
+</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-模组定位前置库library" dir="auto">模组定位：前置库（Library）</h3></div>
+<p dir="auto">Celestia's Setting Screen 是一个<strong>客户端前置库</strong>，本身不添加物品、方块或玩法内容。它提供：</p>
+<ul dir="auto">
+<li>一套可复用的侧边栏设置界面外壳；</li>
+<li>一个小型 <code>SettingsRegistry</code> 注册 API，让其他模组把自己的设置页接入同一套界面；</li>
+<li>对原版 <code>OptionsScreen</code> 的接管，以及原版子页面（视频、声音、控制、语言……）的可选重绘；</li>
+<li>检测到 Sodium / Iris 时自动生成的“高级图形选项”分类。</li>
+</ul>
+<p dir="auto">单独安装时，它会替换原版 Options 屏幕；作为前置安装时，所有依赖它的模组共用这套界面。Mod Menu 中会显示 <strong>Library</strong> 标记。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-版本" dir="auto">版本</h3></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Minecraft</th>
+<th>模组版本</th>
+<th>分支</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26.4</td>
+<td>0.1.1</td>
+<td><code>26.4</code></td>
+</tr>
+<tr>
+<td>26.3</td>
+<td>0.1.0</td>
+<td><code>master</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-功能" dir="auto">功能</h3></div>
+<ul dir="auto">
+<li>侧边栏分类 + 分组标题 + 悬停提示，全部由 <code>SettingsRegistry</code> 驱动。</li>
+<li>默认接管原版 Options，保留视频、声音、控制、语言、聊天、资源包、辅助功能、皮肤、遥测、在线选项与鸣谢入口。</li>
+<li>原版子页面“原版 / 改版”切换，设置保存在 <code>config/celestias-setting-screen/config.json</code>。</li>
+<li>检测到 Sodium 时自动提供“高级图形选项”页：原版视频三分类、Sodium 各设置页、IRIS 光影包界面，以及其他基于 Sodium 的模组页面。</li>
+<li>Sodium 内容以普通按钮和滑条重新渲染，不内嵌 Sodium 的控件树；Sodium 只通过反射读取。</li>
+<li>可选的 Mod Menu 与 NeoForge 模组列表入口。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-安装" dir="auto">安装</h3></div>
+<ol dir="auto">
+<li>安装 Minecraft 26.3 与对应加载器：Fabric Loader 0.19.5+ 或 NeoForge 26.3.0.119+。</li>
+<li>安装 <strong>Architectury API 22.1.7+</strong>；Fabric 还需要 <strong>Fabric API 0.166.2+26.3</strong>。</li>
+<li>把 <code>CelestiasSettingScreen-fabric-0.1.0.jar</code> 或 <code>CelestiasSettingScreen-neoforge-0.1.0.jar</code> 放进 <code>mods/</code>。</li>
+</ol>
+<p dir="auto">依赖本库的模组会自动要求对应版本；不需要额外配置。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-作为前置依赖" dir="auto">作为前置依赖</h3></div>
+<p dir="auto">其他项目在编译期引用本库时，先执行 <code>gradle publishToMavenLocal</code>，然后依赖：</p>
+<div class="highlight highlight-source-groovy notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="compileOnly &quot;cn.moerain:CelestiasSettingScreen-common:0.1.0&quot;"><pre>compileOnly <span class="pl-s"><span class="pl-pds">"</span>cn.moerain:CelestiasSettingScreen-common:0.1.0<span class="pl-pds">"</span></span></pre></div>
+<p dir="auto">运行时在 <code>fabric.mod.json</code> / <code>neoforge.mods.toml</code> 中声明：</p>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="&quot;depends&quot;: {
+  &quot;celestias_setting_screen&quot;: &quot;>=0.1.0&quot;
+}"><pre><span class="pl-ent">"depends"</span>: {
+  <span class="pl-ent">"celestias_setting_screen"</span>: <span class="pl-s"><span class="pl-pds">"</span>&gt;=0.1.0<span class="pl-pds">"</span></span>
+}</pre></div>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-给模组开发者" dir="auto">给模组开发者</h3></div>
+<div class="highlight highlight-source-java notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="SettingsRegistry.get().register(SettingsCategory.builder(&quot;example:main&quot;)
+        .title(&quot;example.settings&quot;)
+        .tooltip(&quot;example.settings.tooltip&quot;)
+        .order(100)
+        .content(content -> {
+            content.section(&quot;example.settings.general&quot;);
+            content.toggle(&quot;example.settings.enabled&quot;, ExampleConfig.enabled(), ExampleConfig::setEnabled);
+            content.cycle(&quot;example.settings.mode&quot;, Mode.values(), ExampleConfig.mode(),
+                    mode -> Component.translatable(&quot;example.settings.mode.&quot; + mode.name().toLowerCase()),
+                    ExampleConfig::setMode);
+        })
+        .build());"><pre><span class="pl-smi">SettingsRegistry</span>.<span class="pl-en">get</span>().<span class="pl-en">register</span>(<span class="pl-smi">SettingsCategory</span>.<span class="pl-en">builder</span>(<span class="pl-s">"example:main"</span>)
+        .<span class="pl-en">title</span>(<span class="pl-s">"example.settings"</span>)
+        .<span class="pl-en">tooltip</span>(<span class="pl-s">"example.settings.tooltip"</span>)
+        .<span class="pl-en">order</span>(<span class="pl-c1">100</span>)
+        .<span class="pl-en">content</span>(<span class="pl-s1">content</span> -&gt; {
+            <span class="pl-s1">content</span>.<span class="pl-en">section</span>(<span class="pl-s">"example.settings.general"</span>);
+            <span class="pl-s1">content</span>.<span class="pl-en">toggle</span>(<span class="pl-s">"example.settings.enabled"</span>, <span class="pl-smi">ExampleConfig</span>.<span class="pl-en">enabled</span>(), <span class="pl-smi">ExampleConfig</span>::<span class="pl-s1">setEnabled</span>);
+            <span class="pl-s1">content</span>.<span class="pl-en">cycle</span>(<span class="pl-s">"example.settings.mode"</span>, <span class="pl-smi">Mode</span>.<span class="pl-en">values</span>(), <span class="pl-smi">ExampleConfig</span>.<span class="pl-en">mode</span>(),
+                    <span class="pl-s1">mode</span> -&gt; <span class="pl-smi">Component</span>.<span class="pl-en">translatable</span>(<span class="pl-s">"example.settings.mode."</span> + <span class="pl-s1">mode</span>.<span class="pl-en">name</span>().<span class="pl-en">toLowerCase</span>()),
+                    <span class="pl-smi">ExampleConfig</span>::<span class="pl-s1">setMode</span>);
+        })
+        .<span class="pl-en">build</span>());</pre></div>
+<p dir="auto">在客户端初始化阶段调用一次即可。<code>content</code> 提供 <code>section</code>、<code>action</code>、<code>toggle</code>、<code>cycle</code>、<code>slider</code>、<code>line</code>、<code>custom</code>、<code>add</code> 等原语；<code>custom</code> 可以绘制预览图之类的自绘内容。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-从源码构建" dir="auto">从源码构建</h3></div>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="$env:JAVA_HOME='<JDK 25 路径>'
+gradle build"><pre><span class="pl-smi">$<span class="pl-c1">env:</span>JAVA_HOME</span><span class="pl-k">=</span><span class="pl-s"><span class="pl-pds">'</span>&lt;JDK 25 路径&gt;<span class="pl-pds">'</span></span>
+gradle build</pre></div>
+<p dir="auto">产物位于 <code>fabric/build/libs/</code> 与 <code>neoforge/build/libs/</code>。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-链接" dir="auto">链接</h3></div>
+<ul dir="auto">
+<li>GitHub：<a target="_blank" rel="noopener" href="https://github.com/EastCation/celestias-setting-screen">https://github.com/EastCation/celestias-setting-screen</a></li>
+<li>许可证：GPL-3.0</li>
+</ul>
+</article></div>
   
   
 </article>

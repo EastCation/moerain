@@ -13,7 +13,7 @@
   
   <link rel="stylesheet" href="/quadimension/theme.css">
   <script src="/quadimension/theme.js" defer></script>
-<meta name="generator" content="Hexo 8.1.2"></head>
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/product-readmes.css"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
   
@@ -98,7 +98,126 @@
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/AWE64-Synth">GitHub 仓库</a></li>
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/AWE64-Synth/releases">下载与更新记录</a></li>
 </ul>
-</div>
+
+<article class="product-readme" aria-label="项目 README"><p class="product-readme-origin"><a target="_blank" rel="noopener" href="https://github.com/EastCation/AWE64-Synth/blob/master/README.md">在 GitHub 查看 README</a></p><div class="markdown-heading" dir="auto"><h2 id="user-content-moerain-awe64-platinum" dir="auto">MoeRain AWE64 Platinum</h2></div>
+<p dir="auto">Windows 上的虚拟 AWE64 / OPL3 / SoundFont / VST2 MIDI 合成设备。安装后会像普通声卡一样出现在 WinMM 的 MIDI 输出列表和「声音、视频和游戏控制器」中，任何支持 WinMM MIDI 的程序（DAW、播放器、浏览器 Web MIDI、老游戏等）都可以直接使用。</p>
+<blockquote>
+<p dir="auto">本项目与 Creative Technology 无关，不使用 AWE64 硬件或 Creative 的 ROM/驱动文件。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-设备" dir="auto">设备</h3></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>WinMM 名称（≤31 字符）</th>
+<th>引擎</th>
+<th>Device Manager</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MoeRain AWE64 Platinum FM Synth</code></td>
+<td>OPL3 / SB16</td>
+<td><code>ROOT\MIDISYN\DEV001</code></td>
+</tr>
+<tr>
+<td><code>MoeRain AWE64 Platinum Synth</code></td>
+<td>SoundFont / AWE32</td>
+<td><code>ROOT\MIDISYN\DEV002</code></td>
+</tr>
+<tr>
+<td><code>MoeRain AWE64 Platinum VSTi</code></td>
+<td>VST2 乐器</td>
+<td><code>ROOT\MIDISYN\DEV003</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">三个设备可以同时存在、同时被不同程序打开。</p>
+<ul dir="auto">
+<li><strong>FM Synth</strong>：内置 OPL3（Nuked-OPL3）合成，支持 General MIDI 映射、通道 10 鼓组。</li>
+<li><strong>SoundFont</strong>：使用 <code>rustysynth</code> 播放 SF2，可配置 SoundFont、增益、混响/合唱、复音数。</li>
+<li><strong>VSTi</strong>：把 WinMM MIDI 流送进 VST2 <code>.dll</code> 乐器，并由默认 WASAPI 输出设备播放。每个打开的 MIDI 端口拥有独立插件实例；64 位程序用 64 位插件，32 位程序用 32 位插件。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-安装" dir="auto">安装</h3></div>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-msi推荐" dir="auto">MSI（推荐）</h4></div>
+<p dir="auto">下载 <code>MoeRain-AWE64-Platinum-&lt;version&gt;-x64.msi</code>，右键安装（需要管理员权限）。MSI 会：</p>
+<ul dir="auto">
+<li>安装 x64 / x86 WinMM 驱动到 <code>System32</code> / <code>SysWOW64</code></li>
+<li>安装并启动 UMDF 2 设备驱动与设备守护服务</li>
+<li>创建 <code>DEV001</code> / <code>DEV002</code> / <code>DEV003</code></li>
+<li>安装 GUI、托盘程序和开始菜单 / 开机启动快捷方式</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-zip" dir="auto">ZIP</h4></div>
+<p dir="auto">下载 <code>MoeRain-AWE64-Platinum-&lt;version&gt;-win64.zip</code>，解压后以管理员身份运行 <code>Install.cmd</code>（或 <code>install.ps1</code>）。卸载运行 <code>Uninstall.cmd</code>。</p>
+<p dir="auto">安装包使用自签名 Authenticode 证书（<code>MoeRain Software Developments</code>）。安装程序会把该证书导入本机受信任存储；如果 SmartScreen 仍然拦截，请先确认文件来源。</p>
+<p dir="auto">安装 SoundFont 后，AWE32 设备才能发声。可以在 GUI 中选择 SF2，或使用：</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="awe64ctl set-soundfont &quot;D:\SoundFonts\MyBank.sf2&quot; --machine"><pre>awe64ctl <span class="pl-c1">set-soundfont</span> <span class="pl-s"><span class="pl-pds">"</span>D:\SoundFonts\MyBank.sf2<span class="pl-pds">"</span></span> <span class="pl-k">--</span>machine</pre></div>
+<p dir="auto">VST2 插件可以在 GUI 的「VST 插件」标签页里选择，或使用：</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="awe64ctl set-vst &quot;C:\VST\plugin64.dll&quot;
+awe64ctl set-vst &quot;C:\VST\plugin32.dll&quot; --x86"><pre>awe64ctl <span class="pl-c1">set-vst</span> <span class="pl-s"><span class="pl-pds">"</span>C:\VST\plugin64.dll<span class="pl-pds">"</span></span>
+awe64ctl <span class="pl-c1">set-vst</span> <span class="pl-s"><span class="pl-pds">"</span>C:\VST\plugin32.dll<span class="pl-pds">"</span></span> <span class="pl-k">--</span>x86</pre></div>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-gui--托盘" dir="auto">GUI / 托盘</h3></div>
+<p dir="auto"><code>awe64gui.exe</code> 提供三个标签页：</p>
+<ul dir="auto">
+<li><strong>合成器 / SoundFont</strong>：增益、混响、复音数、SoundFont 选择与热重载</li>
+<li><strong>VST 插件</strong>：当前实例、插件路径、位数、状态、实例 PID/窗口句柄</li>
+<li><strong>VST 界面</strong>：打开 / 关闭插件自带的原生编辑器</li>
+</ul>
+<p dir="auto">托盘菜单提供试听三个设备、查看当前 VST 插件、打开 VST 界面、打开设备管理器和日志。</p>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-vst-界面说明" dir="auto">VST 界面说明</h4></div>
+<p dir="auto">VST 实例运行在打开 MIDI 端口的程序进程内，所以插件原生界面会以<strong>独立窗口</strong>出现；GUI 的「VST 界面」标签页和托盘菜单负责打开/关闭它。界面里修改的参数会直接作用于正在发声的同一个实例。MIDI 程序退出时，实例和界面一起关闭。</p>
+<p dir="auto">目前只支持 <strong>VST2 <code>.dll</code></strong>。VST3（<code>.vst3</code>）尚未支持。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-系统要求" dir="auto">系统要求</h3></div>
+<ul dir="auto">
+<li>Windows 10 / 11 x64</li>
+<li>安装需要管理员权限</li>
+<li>使用 VST 设备时，MIDI 程序的位数必须与插件一致</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-从源码构建" dir="auto">从源码构建</h3></div>
+<p dir="auto">需要 Rust（MSVC toolchain）、Visual Studio Build Tools、Windows SDK / WDK，以及（打包 MSI 时）WiX Toolset 4。</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="# 64 位 GUI + 驱动
+cargo build --release --features gui
+
+# 32 位 WinMM 驱动
+cargo build --release --lib --bin awe64ctl --bin awe64host --target i686-pc-windows-msvc
+
+# 构建并签名发布目录
+.\package.ps1
+
+# 生成 MSI + ZIP
+.\package-release.ps1"><pre><span class="pl-c"><span class="pl-c">#</span> 64 位 GUI + 驱动</span>
+cargo build <span class="pl-k">--</span>release <span class="pl-k">--</span>features gui
+
+<span class="pl-c"><span class="pl-c">#</span> 32 位 WinMM 驱动</span>
+cargo build <span class="pl-k">--</span>release <span class="pl-k">--</span>lib <span class="pl-k">--</span>bin awe64ctl <span class="pl-k">--</span>bin awe64host <span class="pl-k">--</span>target i686<span class="pl-k">-</span>pc<span class="pl-k">-</span>windows<span class="pl-k">-</span>msvc
+
+<span class="pl-c"><span class="pl-c">#</span> 构建并签名发布目录</span>
+.\package.ps1
+
+<span class="pl-c"><span class="pl-c">#</span> 生成 MSI + ZIP</span>
+.\package<span class="pl-k">-</span>release.ps1</pre></div>
+<p dir="auto">只跑测试：</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo test --features gui
+cargo clippy --all-targets --features gui -- -D warnings"><pre>cargo test <span class="pl-k">--</span>features gui
+cargo clippy <span class="pl-k">--</span>all<span class="pl-k">-</span>targets <span class="pl-k">--</span>features gui <span class="pl-k">--</span> <span class="pl-k">-</span>D warnings</pre></div>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-目录结构" dir="auto">目录结构</h3></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="src/                 Rust 实现（WinMM 驱动、合成引擎、VST2 宿主、GUI、托盘、服务）
+driver/umdf/         UMDF 2 设备驱动（INF / C）
+packaging/           ZIP 安装脚本、README、MSI 源
+dist/                打包输出（不提交到 git）"><pre class="notranslate"><code>src/                 Rust 实现（WinMM 驱动、合成引擎、VST2 宿主、GUI、托盘、服务）
+driver/umdf/         UMDF 2 设备驱动（INF / C）
+packaging/           ZIP 安装脚本、README、MSI 源
+dist/                打包输出（不提交到 git）
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-已知限制" dir="auto">已知限制</h3></div>
+<ul dir="auto">
+<li>仅支持 VST2 <code>.dll</code>，不支持 VST3。</li>
+<li>MSI 不提供 SoundFont/VST 路径的选择页；安装后在 GUI 或命令行配置。</li>
+<li>安装包使用自签名证书，首次安装需要信任该证书。</li>
+<li>浏览器 / DAW 会缓存 WinMM 设备列表，安装后请完全重启相关程序。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-许可证" dir="auto">许可证</h3></div>
+<p dir="auto">GPL-2.0-or-later。第三方组件声明见 <code>THIRD_PARTY_NOTICES.txt</code>。</p>
+</article></div>
   
   
 </article>

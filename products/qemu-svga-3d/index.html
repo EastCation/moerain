@@ -13,7 +13,7 @@
   
   <link rel="stylesheet" href="/quadimension/theme.css">
   <script src="/quadimension/theme.js" defer></script>
-<meta name="generator" content="Hexo 8.1.2"></head>
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/product-readmes.css"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
   
@@ -98,7 +98,157 @@
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/qemu-svga-3d">GitHub 仓库</a></li>
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/qemu-svga-3d/releases">驱动与离线包</a></li>
 </ul>
-</div>
+
+<article class="product-readme" aria-label="项目 README"><p class="product-readme-origin"><a target="_blank" rel="noopener" href="https://github.com/EastCation/qemu-svga-3d/blob/master/README.md">在 GitHub 查看 README</a></p><div class="markdown-heading" dir="auto"><h2 id="user-content-qemu-svga-3d" dir="auto">QEMU-SVGA 3D</h2></div>
+<p dir="auto">QEMU 的虚拟 3D 显示设备 <code>qemu-svga3d</code>，以及配套的 Windows Longhorn
+4074 / 5219 XPDM 显示驱动。</p>
+<ul dir="auto">
+<li>QEMU 设备：PCI <code>VEN_9178&amp;DEV_1145</code>，BAR0 = 显存，BAR1 = 命令门铃，
+BAR2 = 标准 VGA MMIO。</li>
+<li>Guest 驱动：<code>qsvga.sys</code>（miniport）+ <code>qsvga32.dll</code>（GDI / D3D HAL）。</li>
+<li>已验证系统：Longhorn 4074 x86、Longhorn 5219 x86（Beta 2）。</li>
+<li>设备 ABI 见 <code>include/hw/display/qsvga3d.h</code>，设备实现见
+<code>hw/display/qemu-svga3d.c</code>。</li>
+</ul>
+<blockquote>
+<p dir="auto">这是实验性、未签名的驱动。基础 2D、DirectDraw 和 D3D9 HAL 可用；
+设备没有可编程着色器，Aero 玻璃/模糊不保证能渲染。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-下载" dir="auto">下载</h3></div>
+<p dir="auto">预编译包见 <a target="_blank" rel="noopener" href="https://github.com/EastCation/qemu-svga-3d/releases/tag/v0.1.0.7">Releases</a>：</p>
+<ul dir="auto">
+<li><code>qemu-svga3d-win64-11.1.50.zip</code>：带设备的 QEMU Windows x64 构建；</li>
+<li><code>qemu-svga3d-4074-x86-0.1.0.7-offline.zip</code> / <code>.iso</code>：4074 驱动离线包；</li>
+<li><code>qemu-svga3d-5219-x86-0.1.0.7-offline.zip</code> / <code>.iso</code>：5219 驱动离线包。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-同一份-qemu-是否同时支持-4074-和-5219" dir="auto">同一份 QEMU 是否同时支持 4074 和 5219？</h3></div>
+<p dir="auto">是。QEMU 侧的 <code>qemu-svga3d</code> 设备与 Guest OS 无关，同一个 QEMU 可执行
+文件可以同时运行 4074 和 5219。</p>
+<p dir="auto">但 Windows 侧的驱动二进制不能混用。显示驱动直接依赖 <code>win32k</code> /
+<code>videoprt</code> 的版本接口：</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>驱动</th>
+<th>编译 DDK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4074</td>
+<td><code>QSVGA.SYS</code> / <code>QSVGA32.DLL</code>（4074 版）</td>
+<td>Windows DDK 4074</td>
+</tr>
+<tr>
+<td>5219</td>
+<td><code>QSVGA.SYS</code> / <code>QSVGA32.DLL</code>（5219 版）</td>
+<td>Windows DDK 5112</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">两份驱动源码相同，只是按目标系统分别编译。给每个系统安装对应版本即可。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-目录" dir="auto">目录</h3></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="hw/display/qemu-svga3d.c        QEMU 设备与软件光栅化
+include/hw/display/qsvga3d.h    Guest / Host ABI
+hw/display/vga-pci.c            注册 qemu-svga3d PCI 设备
+hw/display/vga.c                Longhorn 32bpp 扫描输出兼容
+contrib/qemu-svga3d/4074/       4074 驱动源码与构建脚本
+contrib/qemu-svga3d/5219/       5219 构建脚本与 DWM 诊断
+contrib/qemu-svga3d/prebuilt/   预编译驱动、安装脚本、说明书
+contrib/qemu-svga3d/dist/       离线安装 ZIP 包
+contrib/qemu-svga3d/run.bat     Windows 启动脚本"><pre class="notranslate"><code>hw/display/qemu-svga3d.c        QEMU 设备与软件光栅化
+include/hw/display/qsvga3d.h    Guest / Host ABI
+hw/display/vga-pci.c            注册 qemu-svga3d PCI 设备
+hw/display/vga.c                Longhorn 32bpp 扫描输出兼容
+contrib/qemu-svga3d/4074/       4074 驱动源码与构建脚本
+contrib/qemu-svga3d/5219/       5219 构建脚本与 DWM 诊断
+contrib/qemu-svga3d/prebuilt/   预编译驱动、安装脚本、说明书
+contrib/qemu-svga3d/dist/       离线安装 ZIP 包
+contrib/qemu-svga3d/run.bat     Windows 启动脚本
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-构建-qemu" dir="auto">构建 QEMU</h3></div>
+<p dir="auto">在 MSYS2 MinGW64 shell 中：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./configure --target-list=i386-softmmu --enable-sdl --disable-gtk \
+            --disable-opengl --disable-docs --disable-werror
+ninja -C build"><pre>./configure --target-list=i386-softmmu --enable-sdl --disable-gtk \
+            --disable-opengl --disable-docs --disable-werror
+ninja -C build</pre></div>
+<p dir="auto">生成 <code>build/qemu-system-i386.exe</code>。运行：</p>
+<div class="highlight highlight-source-batchfile notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-i386.exe -L pc-bios ^
+  -machine pc -accel tcg -cpu qemu32 -m 1024 -smp 1 ^
+  -vga none -device qemu-svga3d,vgamem_mb=128,x-force-32bpp=on ^
+  -usb -device usb-tablet -nic none ^
+  -drive &quot;if=ide,index=0,format=qcow2,file=longhorn.qcow2&quot; ^
+  -boot order=c"><pre>qemu-system-i386.exe -L pc-bios <span class="pl-cce">^</span>
+  -machine pc -accel tcg -cpu qemu32 -m <span class="pl-c1">1024</span> -smp <span class="pl-c1">1</span> <span class="pl-cce">^</span>
+  -vga none -device qemu-svga3d,vgamem_mb=128,x-force-32bpp=on <span class="pl-cce">^</span>
+  -usb -device usb-tablet -nic none <span class="pl-cce">^</span>
+  -drive <span class="pl-s"><span class="pl-pds">"</span>if=ide,index=0,format=qcow2,file=longhorn.qcow2<span class="pl-pds">"</span></span> <span class="pl-cce">^</span>
+  -boot order=c</pre></div>
+<p dir="auto">注意：<code>qemu-svga3d</code> 是 <code>-device</code>，不要写成 <code>-vga qemu-svga3d</code>；
+<code>-vga help</code> 不会列出它。</p>
+<p dir="auto">5219 的驱动会按 32bpp 写 legacy framebuffer，必须带
+<code>x-force-32bpp=on</code>，否则桌面会显示成彩色竖条纹。带上这一项后，
+启动 logo 阶段仍可能出现错位/重复的图块，这是 8bpp bootvid 与
+32bpp 扫描不一致造成的；等桌面出现（TCG 下约 1 分钟）就正常，
+不要用启动 logo 判断是否失败。4074 的 <code>run-4074.cmd</code> 使用自己的
+参数，不需要这一项。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-构建驱动" dir="auto">构建驱动</h3></div>
+<p dir="auto">需要对应的 Windows DDK（x86 编译器与 WLH 库）：</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="# 4074
+powershell -ExecutionPolicy Bypass -File contrib/qemu-svga3d/4074/build.ps1 `
+  -Ddk F:\WINDDK\4074
+
+# 5219（使用 5112 DDK，复用 4074 的显示驱动源码）
+powershell -ExecutionPolicy Bypass -File contrib/qemu-svga3d/5219/build.ps1 `
+  -Ddk F:\WINDDK\5112"><pre><span class="pl-c"><span class="pl-c">#</span> 4074</span>
+powershell <span class="pl-k">-</span>ExecutionPolicy Bypass <span class="pl-k">-</span>File contrib<span class="pl-k">/</span>qemu<span class="pl-k">-</span>svga3d<span class="pl-k">/</span><span class="pl-c1">4074</span><span class="pl-k">/</span>build.ps1 <span class="pl-k">`</span>
+  <span class="pl-k">-</span>Ddk F:\WINDDK\<span class="pl-c1">4074</span>
+
+<span class="pl-c"><span class="pl-c">#</span> 5219（使用 5112 DDK，复用 4074 的显示驱动源码）</span>
+powershell <span class="pl-k">-</span>ExecutionPolicy Bypass <span class="pl-k">-</span>File contrib<span class="pl-k">/</span>qemu<span class="pl-k">-</span>svga3d<span class="pl-k">/</span><span class="pl-c1">5219</span><span class="pl-k">/</span>build.ps1 <span class="pl-k">`</span>
+  <span class="pl-k">-</span>Ddk F:\WINDDK\<span class="pl-c1">5112</span></pre></div>
+<p dir="auto">5219 构建使用 5112 DDK 的编译器/库，同时需要 4074 DDK 的
+<code>src/video/displays/framebuf/disp</code> 示例源码；默认路径是
+<code>F:\WINDDK\4074</code>，不在该位置时用 <code>-Sample</code> 指定。</p>
+<p dir="auto">输出在 <code>build/qsvga4074/package</code> 或 <code>build-msys2/qsvga5219/drv5219/package</code>。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-安装" dir="auto">安装</h3></div>
+<p dir="auto">推荐离线安装：在 x86 WinPE 中给目标系统盘注入驱动，不修改原始 VHD。</p>
+<ul dir="auto">
+<li>4074：<code>prebuilt/4074/stage4074.cmd C:</code></li>
+<li>5219：<code>prebuilt/5219/stage5219-pe.cmd C:</code></li>
+</ul>
+<p dir="auto">完整步骤、QEMU 参数、probe 预期输出、分辨率与 DWM 设置、卸载方法见：</p>
+<ul dir="auto">
+<li><code>contrib/qemu-svga3d/prebuilt/4074/offline-readme.txt</code>（GBK）</li>
+<li><code>contrib/qemu-svga3d/prebuilt/5219/使用说明.txt</code>（GBK）</li>
+<li><code>contrib/qemu-svga3d/5219/INSTALL.zh-CN.md</code>（UTF-8）</li>
+</ul>
+<p dir="auto">安装后在 Guest 中确认：</p>
+<div class="highlight highlight-source-batchfile notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="sc query qsvga
+C:\qsvga5219\probe.exe > C:\probe.txt
+type C:\probe.txt"><pre><span class="pl-k">sc</span> <span class="pl-k">query</span> qsvga
+C:\qsvga5219\probe.exe <span class="pl-k">&gt;</span> C:\probe.txt
+<span class="pl-k">type</span> C:\probe.txt</pre></div>
+<p dir="auto"><code>probe.exe</code> 的 ExtEscape、DirectDraw、D3D9 HAL 各项应返回
+<code>0x00000000</code>。设备管理器可能仍显示 “Standard VGA Graphics Adapter”
+或 “Video Controller (VGA Compatible)”，这是 VGA 兼容 miniport 路径的
+正常现象，以服务状态和 probe 结果为准。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-已知限制" dir="auto">已知限制</h3></div>
+<ul dir="auto">
+<li>D3D HAL 报告 <code>VertexShaderVersion = 0.0</code>、<code>PixelShaderVersion = 0.0</code>。</li>
+<li>设备 ABI 只实现一个带纹理三角形的光栅化和 alpha 混合，没有完整的
+render state、深度缓冲或 shader 管线。</li>
+<li>DirectDraw 与基础 D3D9 HAL 通过；DWM 合成可以运行，但 Aero 玻璃/
+模糊不保证出现。</li>
+<li>驱动未签名，Beta 系统可能提示确认。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-许可" dir="auto">许可</h3></div>
+<p dir="auto"><code>hw/display/qemu-svga3d.c</code>、<code>include/hw/display/qsvga3d.h</code> 和
+<code>contrib/qemu-svga3d/</code> 下的驱动源码采用 MIT 许可。其余 QEMU 代码遵循
+QEMU 的 GPL-2.0-or-later 许可。</p>
+</article></div>
   
   
 </article>

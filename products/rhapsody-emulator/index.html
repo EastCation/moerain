@@ -13,7 +13,7 @@
   
   <link rel="stylesheet" href="/quadimension/theme.css">
   <script src="/quadimension/theme.js" defer></script>
-<meta name="generator" content="Hexo 8.1.2"></head>
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/product-readmes.css"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
   
@@ -98,7 +98,213 @@
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/Rhapsody-Emulator">GitHub 仓库</a></li>
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/Rhapsody-Emulator/releases">下载与更新记录</a></li>
 </ul>
-</div>
+
+<article class="product-readme" aria-label="项目 README"><p class="product-readme-origin"><a target="_blank" rel="noopener" href="https://github.com/EastCation/Rhapsody-Emulator/blob/main/README.md">在 GitHub 查看 README</a></p><p dir="auto">简体中文 | <a target="_blank" rel="noopener" href="https://github.com/EastCation/Rhapsody-Emulator/blob/main/README.en.md">English</a></p>
+<div class="markdown-heading" dir="auto"><h2 id="user-content-powermac-emulator" dir="auto">PowerMac Emulator</h2></div>
+<p dir="auto">PowerMac Emulator 是一个面向 Power Macintosh / PowerPC Mac 的实验性模拟器前端，
+提供 Qt6 图形界面、虚拟机管理器、Rhapsody 专用启动器和 Windows x64 发布版。</p>
+<blockquote>
+<p dir="auto">本模拟器基于 <a target="_blank" rel="noopener" href="https://github.com/dingusdev/dingusppc">DingusPPC</a> 的 PowerPC
+Macintosh 模拟引擎二次重建；本项目与 DingusPPC 官方项目无隶属关系。</p>
+</blockquote>
+<p dir="auto">本仓库不包含任何 Apple ROM、Mac OS 安装介质、磁盘镜像或游戏/软件镜像。运行模拟器
+需要用户自行提供合法取得的 ROM 与系统安装介质。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-可执行文件" dir="auto">可执行文件</h3></div>
+<ul dir="auto">
+<li><code>PowerMacEmulator.exe</code>：通用模拟器，适用于 Mac OS 8 / 9 和常规配置。</li>
+<li><code>RhapsodyEmulator.exe</code>：Rhapsody 专用启动器。DR1 使用 PM8500 + Curio SCSI，
+DR2 使用 G3 + IDE。</li>
+<li><code>PowerMacVMManager.exe</code>：虚拟机管理器，可在 VM 设置中切换是否调用
+<code>RhapsodyEmulator.exe</code>。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-rhapsody-dr1-快速开始" dir="auto">Rhapsody DR1 快速开始</h3></div>
+<ol dir="auto">
+<li>在 VM 管理器中新建虚拟机，勾选 <strong>Rhapsody DR1</strong>，CD 与硬盘都选 Curio SCSI。</li>
+<li>把 VM 目录里的 <code>powermac.ini</code> 拖到 <code>RhapsodyEmulator.exe</code> 或已打开的模拟器窗口。</li>
+<li>首次启动会自动按住 C 从安装光盘引导。进入 Mac OS 后，Rhapsody Loader 会写出
+<code>nvram.bin</code>。</li>
+<li>按住 <strong>Caps Lock</strong>（键盘或工具栏按钮）并重启，模拟器会自动修复 Loader 写入的
+<code>scsi-int</code> 路径/别名，随后进入 Mach 内核和 Rhapsody 安装器。</li>
+</ol>
+<p dir="auto"><code>nvram/nvram.bin</code> 是 Loader 写出的参考 NVRAM，可直接放进 VM 目录使用；模拟器每次
+启动都会自动把它修复到当前 SCSI 总线。也可以不提供它，让首次启动重新生成。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-当前可以实现的功能" dir="auto">当前可以实现的功能</h3></div>
+<ul dir="auto">
+<li><strong>平台</strong>：Windows x64（Release 由 GitHub Actions 构建）</li>
+<li><strong>机型</strong>：Power Macintosh 8500 / 9500 / 8600 / 9600，Beige G3 桌面版/塔式版</li>
+<li><strong>CPU</strong>：PowerPC 604 / 604e / 750（G3）</li>
+<li><strong>内存</strong>：可配置内存大小，支持动态 VHD 稀疏磁盘</li>
+<li><strong>显示</strong>：
+<ul dir="auto">
+<li>TNT 机型板载 Control 视频</li>
+<li>ATI Rage GT / Rage Pro 视频</li>
+<li>Qt 原生窗口渲染，支持画面缩放、全屏和分辨率切换</li>
+<li>ATI Rage 硬件光标（G3）</li>
+</ul>
+</li>
+<li><strong>存储</strong>：
+<ul dir="auto">
+<li>TNT 内置/外置 SCSI（Curio、MESH）</li>
+<li>G3 IDE（ATA/ATAPI）</li>
+<li>动态 VHD 硬盘镜像</li>
+<li>CD-ROM 镜像：ISO、BIN/CUE、CCD/IMG、MDS/MDF</li>
+<li>第二 CD-ROM 光驱</li>
+<li>G3 第二 IDE 硬盘（可用于 BootX 磁盘）</li>
+<li>软盘镜像和运行时热插拔</li>
+</ul>
+</li>
+<li><strong>网络</strong>：
+<ul dir="auto">
+<li>DEC 21140（Tulip）PCI 以太网控制器，带 Open Firmware FCode ROM</li>
+<li>内置 Rust 用户态 Slirp（10.0.2.0/24、DHCP、DNS、TCP/UDP NAT）</li>
+<li>静态链接，无需额外的 libslirp/glib DLL</li>
+</ul>
+</li>
+<li><strong>声音</strong>：
+<ul dir="auto">
+<li>AWACS / Screamer 系统声音</li>
+<li>CD-DA 音乐 CD 播放（独立 cubeb 音频流）</li>
+<li>Mac OS 8/9 提示音与系统声音</li>
+</ul>
+</li>
+<li><strong>输入</strong>：
+<ul dir="auto">
+<li>键盘、鼠标</li>
+<li>自动/手动鼠标捕获</li>
+<li>Caps Lock 锁存和状态指示</li>
+</ul>
+</li>
+<li><strong>系统</strong>：
+<ul dir="auto">
+<li>Mac OS 8.x</li>
+<li>Mac OS 9.x</li>
+<li>Rhapsody DR1（PM8500 + Curio SCSI，<code>RhapsodyEmulator.exe</code> 自动修复 NVRAM）</li>
+<li>Rhapsody DR2（通过 <code>RhapsodyEmulator.exe</code> 使用 G3 + IDE 配置）</li>
+</ul>
+</li>
+<li><strong>界面</strong>：
+<ul dir="auto">
+<li>Qt 菜单栏、工具栏、状态栏</li>
+<li>虚拟机管理器：新建/编辑/启动 VM</li>
+<li>VM 设置中的 <strong>Rhapsody mode</strong> 开关</li>
+<li>运行时切换 CD、暂停/恢复、重启、退出</li>
+<li>可选的 ImGui 备用前端</li>
+</ul>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-rhapsody-模式" dir="auto">Rhapsody 模式</h3></div>
+<p dir="auto">在虚拟机管理器中编辑 VM，勾选 <strong>Use RhapsodyEmulator (G3 / IDE profile)</strong>。
+启动该 VM 时，管理器会调用同目录下的 <code>RhapsodyEmulator.exe</code>。</p>
+<p dir="auto"><code>RhapsodyEmulator.exe</code> 会自动执行以下配置：</p>
+<ul dir="auto">
+<li><strong>Rhapsody DR2</strong>：机型 Beige G3（<code>pmg3dt</code>），CPU PowerPC 750，硬盘挂
+<code>Ide0:0</code>，光驱挂 <code>Ide1:0</code>。VM 设置中的“SCSI 硬盘/CD”字段会被重新解释为
+IDE 设备，DR2 需要 G3 ROM。</li>
+<li><strong>Rhapsody DR1</strong>：机型 PM8500（<code>pm8500</code>），CPU 604，光盘与硬盘都挂在 Curio
+SCSI（<code>/bandit/gc/53c94</code>）。由于 DR1 的 Loader 只为 <code>scsi-int</code>（MESH）写启动
+变量，模拟器会在每次启动时自动把 <code>devalias</code> 和 <code>boot-device</code> / <code>boot-file</code>
+改写到 Curio 总线，并强制启用板载 MACE 网卡（否则 Mach 内核会卡在寄存器轮询）。</li>
+</ul>
+<p dir="auto">DR1 首次启动若没有 <code>nvram.bin</code>，会自动按住 C 从安装光盘引导；进入 Mac OS 后
+按住 <strong>Caps Lock</strong> 重启，即可让 <code>bootr</code> 进入 Mach 内核和安装器。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-当前不能做到--已知问题" dir="auto">当前不能做到 / 已知问题</h3></div>
+<ul dir="auto">
+<li><strong>Rhapsody DR1 的 MESH 光驱路径仍不可用</strong>
+<ul dir="auto">
+<li>MESH（<code>scsi-int</code>）上挂光盘会出现 <code>ignoring xfer_data() in phase 5</code>，
+因此 DR1 的 CD 与硬盘请使用 Curio。模拟器已经自动把启动变量改写到 Curio。</li>
+<li>DR1 安装器偶尔会提示 Real Time Clock 时间异常，不影响安装，但建议在
+VM 设置中把时钟设到 1997 年左右。</li>
+</ul>
+</li>
+<li><strong>Mac OS X Server 1.0 还不能完整启动</strong>
+<ul dir="auto">
+<li>Server 1.0 需要额外的 BootX 磁盘和 Open Firmware
+<code>boot-device</code> / <code>boot-file</code> 启动变量；当前前端只支持一个 IDE 硬盘。</li>
+</ul>
+</li>
+<li><strong>G3 MESH/SCSI 不可用</strong>
+<ul dir="auto">
+<li>会出现 <code>ScsiMesh</code> 重复设备或 DBDMA <code>LOAD_QUAD</code> 错误。</li>
+<li>G3 请使用 IDE/ATAPI 路径；<code>RhapsodyEmulator.exe</code> 已自动映射到 IDE。</li>
+</ul>
+</li>
+<li><strong>网络仍在调试</strong>
+<ul dir="auto">
+<li>DEC 21140（Tulip）和 Rust Slirp 后端已接入，但 Mac OS 9 下的 DHCP、浏览和互联网访问尚未完全验证。</li>
+</ul>
+</li>
+<li><strong>音频输入/麦克风未实现</strong></li>
+<li><strong>串口、ADB 设备热插拔、部分 Open Firmware 功能仍不完整</strong></li>
+<li><strong>Release 目前只提供 Windows x64</strong>
+<ul dir="auto">
+<li>Linux/macOS 可以尝试源码构建，但 CI 未提供对应发布包。</li>
+</ul>
+</li>
+<li><strong>不提供 ROM 或系统镜像</strong>
+<ul dir="auto">
+<li>仓库中的 <code>roms/</code>、<code>vms/</code>、<code>test-isos/</code> 均被忽略，不会上传。</li>
+</ul>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-构建windows-x64" dir="auto">构建（Windows x64）</h3></div>
+<p dir="auto">需要：</p>
+<ul dir="auto">
+<li>Visual Studio 2022/2026，含“使用 C++ 的桌面开发”</li>
+<li>CMake 3.16+</li>
+<li>Rust stable（<code>cargo</code> 在 <code>PATH</code> 中，用于编译 <code>rust/slirp</code>）</li>
+<li>Qt 6（Widgets）</li>
+<li>仓库自带的 SDL2（<code>thirdparty/SDL2</code>）和 cubeb（<code>thirdparty/cubeb</code>）</li>
+</ul>
+<div class="highlight highlight-source-batchfile notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cmake -S . -B build -G &quot;Visual Studio 17 2022&quot; -A x64 ^
+      -DCMAKE_PREFIX_PATH=I:/Qt/6.12.0/msvc2022_64
+cmake --build build --config Release --parallel"><pre>cmake -S . -B build -G <span class="pl-s"><span class="pl-pds">"</span>Visual Studio 17 2022<span class="pl-pds">"</span></span> -A x64 <span class="pl-cce">^</span>
+      -DCMAKE_PREFIX_PATH=I:/Qt/6.12.0/msvc2022_64
+cmake --build build --config Release --parallel</pre></div>
+<p dir="auto">生成文件：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="build\bin\PowerMacEmulator.exe
+build\bin\RhapsodyEmulator.exe
+build\bin\PowerMacVMManager.exe
+build\bin\SDL2.dll
+build\bin\Qt6*.dll
+build\bin\platforms\..."><pre lang="text" class="notranslate"><code>build\bin\PowerMacEmulator.exe
+build\bin\RhapsodyEmulator.exe
+build\bin\PowerMacVMManager.exe
+build\bin\SDL2.dll
+build\bin\Qt6*.dll
+build\bin\platforms\...
+</code></pre></div>
+<p dir="auto">如果未找到 Qt6，CMake 会回退到 SDL/ImGui 前端；但正式 Release 使用 Qt6。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-运行" dir="auto">运行</h3></div>
+<ol dir="auto">
+<li>启动 <code>PowerMacVMManager.exe</code>。</li>
+<li>选择或新建 VM 目录，设置机型、CPU、内存、ROM、硬盘和安装光盘。</li>
+<li>普通 Mac OS 8/9 保持 <strong>Rhapsody mode</strong> 未勾选。</li>
+<li>Rhapsody DR2 勾选 <strong>Rhapsody mode</strong>，并使用 G3 ROM。</li>
+<li>Rhapsody DR1 也勾选 <strong>Rhapsody mode</strong>，但机型选 PM8500 + 604，光盘和硬盘都选
+Curio SCSI，ROM 用 PM8500 的 ROM。</li>
+<li>选择 VM 并点击 <strong>Start</strong>。</li>
+</ol>
+<p dir="auto">也可以直接启动：</p>
+<div class="highlight highlight-source-batchfile notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="PowerMacEmulator.exe --run --config <powermac.ini> -b <ROM>
+RhapsodyEmulator.exe --run --config <powermac.ini> -b <G3-ROM>"><pre>PowerMacEmulator.exe --run --config <span class="pl-k">&lt;</span>powermac.ini<span class="pl-k">&gt;</span> -b <span class="pl-k">&lt;</span>ROM<span class="pl-k">&gt;</span>
+RhapsodyEmulator.exe --run --config <span class="pl-k">&lt;</span>powermac.ini<span class="pl-k">&gt;</span> -b <span class="pl-k">&lt;</span>G3-ROM<span class="pl-k">&gt;</span></pre></div>
+<p dir="auto">ROM、系统盘和 CD 镜像需要用户自行准备，不能随仓库分发。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-github-actions-release" dir="auto">GitHub Actions Release</h3></div>
+<p dir="auto">工作流：<code>.github/workflows/release.yml</code></p>
+<ul dir="auto">
+<li>推送到 <code>main</code> / 创建 PR：构建 Windows x64 并上传构建产物。</li>
+<li>推送 <code>v*</code> 标签：构建并创建 GitHub Release，附带
+<code>RhapsodyEmulator-Windows-x64.zip</code> 和独立的 <code>nvram.bin</code>。</li>
+<li>也可以手动触发 <code>workflow_dispatch</code>（只上传构建产物，不创建 Release）。</li>
+</ul>
+<p dir="auto">发布包包含通用模拟器、Rhapsody 专用模拟器、虚拟机管理器、Qt 运行库、SDL2、
+<code>nvram/</code> 参考 NVRAM 和许可证/说明文件。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-许可证" dir="auto">许可证</h3></div>
+<p dir="auto">本项目基于 DingusPPC 引擎二次开发，整体按 <strong>GNU General Public License v3.0</strong>
+发布。原始 DingusPPC 代码及其作者版权声明保留在源文件中；完整许可证见
+<a target="_blank" rel="noopener" href="https://github.com/EastCation/Rhapsody-Emulator/blob/main/LICENSE"><code>LICENSE</code></a>。</p>
+</article></div>
   
   
 </article>

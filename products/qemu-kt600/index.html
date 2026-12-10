@@ -13,7 +13,7 @@
   
   <link rel="stylesheet" href="/quadimension/theme.css">
   <script src="/quadimension/theme.js" defer></script>
-<meta name="generator" content="Hexo 8.1.2"></head>
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/product-readmes.css"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
   
@@ -98,7 +98,605 @@
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/qemu-kt600">GitHub 仓库</a></li>
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/qemu-kt600/releases">下载与更新记录</a></li>
 </ul>
-</div>
+
+<article class="product-readme" aria-label="项目 README"><p class="product-readme-origin"><a target="_blank" rel="noopener" href="https://github.com/EastCation/qemu-kt600/blob/master/README.md">在 GitHub 查看 README</a></p><div class="markdown-heading" dir="auto"><h2 id="user-content-moerain-c-kt600l--qemu-kt600-主板机型" dir="auto">MoeRain C-KT600L — QEMU <code>kt600</code> 主板机型</h2></div>
+<p dir="auto">一个真实的 VIA <strong>KT600 + VT8237</strong> Socket A 主板模拟，用于在 QEMU 中运行
+32 位 Linux 与 Windows XP / 2000。QEMU 机型名为 <code>kt600</code>，主板型号为
+<strong>MoeRain C-KT600L</strong>。</p>
+<blockquote>
+<p dir="auto">这是一个<strong>个人</strong>兴趣项目，用于复古系统与驱动实验。
+<strong>它不是 QEMU 官方的一部分，且绝不能提交到 QEMU 上游。</strong>
+详见 <a target="_blank" rel="noopener" href="https://github.com/EastCation/qemu-kt600/blob/master/NOTICE.md">NOTICE.md</a>。</p>
+</blockquote>
+<hr>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-状态" dir="auto">状态</h3></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows XP SP3 安装 + 启动</td>
+<td>✅ 已验证（中文版，PATA 主盘）</td>
+</tr>
+<tr>
+<td>Alpine Linux 6.6 32 位启动</td>
+<td>✅ 已验证（串口登录）</td>
+</tr>
+<tr>
+<td>ACPI（VIA PM / PIRQ）</td>
+<td>✅ 无 Error/Warning，link 10/10/11/11</td>
+</tr>
+<tr>
+<td>ACPI 电池（可选）</td>
+<td>✅ Windows XP SP3 和 Linux 可读取电量与充电状态</td>
+</tr>
+<tr>
+<td>PS/2 键盘 / 鼠标</td>
+<td>✅ 已验证</td>
+</tr>
+<tr>
+<td>SATA（VT6420，<code>sata_via</code> / <code>viamraid</code>）</td>
+<td>✅ Linux 链路 up；Windows <code>viamraid</code> 驱动正常启动（BAR5 为 I/O 空间，单盘可用）；ReactOS 0.4.15 安装程序可进入 usetup</td>
+</tr>
+<tr>
+<td>SiI3114 4 口 SATA（可选，BIOS 启动）</td>
+<td>✅ 四个口均可由卡上 option ROM 启动；Linux <code>sata_sil</code> 四盘原生模式已验证</td>
+</tr>
+<tr>
+<td>USB 2.0（3×UHCI + 1×EHCI）</td>
+<td>✅ 4 个总线，设备枚举正常</td>
+</tr>
+<tr>
+<td>AC'97 音频</td>
+<td>✅ VIA WDM 驱动可安装、编解码器有实际寄存器活动（默认 <code>-audio sdl</code>）</td>
+</tr>
+<tr>
+<td>CD-DA 音频 CD（CUE/BIN、MDS/MDF）</td>
+<td>✅ 数据轨道可读；Windows Me 中 WMP7 数字播放、暂停/继续/停止已实测</td>
+</tr>
+<tr>
+<td>磁盘 / 光驱型号</td>
+<td>✅ 默认报告真实 PATA/SATA/SCSI 型号与序列号，可用 <code>model=</code> 等覆盖</td>
+</tr>
+<tr>
+<td>串口 ×2 / 并口 / 软驱</td>
+<td>✅ 已验证</td>
+</tr>
+<tr>
+<td>拨号调制解调器（<code>hayes-modem</code>，内置 Slirp）</td>
+<td>✅ Windows 2000 拨 <code>0</code> 成功；Linux <code>pppd</code> 已验证</td>
+</tr>
+<tr>
+<td>MPU-401 MIDI（<code>mpu401</code>，宿主 WinMM 输出）</td>
+<td>✅ 复位 / UART / running status / SysEx 已测，MIDI 消息已送达宿主设备</td>
+</tr>
+<tr>
+<td>3dfx Voodoo3 PCI（可选）</td>
+<td>✅ XP 安装界面 / VGA 文本 / UEFI GOP 已实测</td>
+</tr>
+<tr>
+<td>32 位 UEFI 固件（OVMF IA32 + MoeRain 开机画面 + Voodoo3 GOP）</td>
+<td>✅ UEFI Shell、Alpine 3.20 i686、Voodoo3 显示、S5 关机已验证；XP/2000 不支持 UEFI</td>
+</tr>
+<tr>
+<td>真实主板 BIOS 直接启动</td>
+<td>❌ 不可用（见“已知限制”）</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-硬件与设备树" dir="auto">硬件与设备树</h3></div>
+<ul dir="auto">
+<li><strong>CPU</strong>：TCG 下默认 <code>athlon-xp</code>（<em>AMD Athlon(tm) XP 2500+ @ 1.83GHz</em>，Barton，Family 6 / Model 10，无 SSE2）；使用 <code>-accel whpx</code> 时默认 <code>host</code>，以暴露宿主 CPU 的 SSE2 等特性。显式 <code>-cpu athlon-xp</code> 可强制回真实型号。</li>
+<li><strong>北桥</strong>：KT600 <code>1106:3189</code>（i440fx 子类近似，PAM 0x59）</li>
+<li><strong>南桥</strong>：VT8237 ISA <code>1106:3227</code></li>
+<li><strong>IDE</strong>：VT82C586B <code>1106:0571</code>（<code>pata_via</code>，两个通道）</li>
+<li><strong>SATA</strong>：VT6420 <code>1106:3149</code>（<code>sata_via</code>）</li>
+<li><strong>SATA（可选）</strong>：Silicon Image SiI3114 <code>1095:3114</code>（4 口，总线
+<code>sata2.0</code>–<code>sata2.3</code>；BIOS 启动需用 <code>romfile=</code> 提供卡的 option ROM）</li>
+<li><strong>硬盘</strong>：PATA 默认 <code>ST380011A</code>，SATA 默认 <code>WDC WD5000AAKX-00ERMA0</code>；
+均可用 <code>model=</code> / <code>serial=</code> / <code>ver=</code> 覆盖</li>
+<li><strong>USB</strong>：3× UHCI <code>1106:3038</code> + 1× EHCI <code>1106:3104</code>（EHCI 6 端口，UHCI 为其 companion）</li>
+<li><strong>音频</strong>：VT8237 AC'97 <code>1106:3059</code> + MC'97 <code>1106:3068</code></li>
+<li><strong>光驱</strong>：IDE 从盘（<code>ide.1</code>），默认报告 <code>BENQ DVDROM DD185G</code>（固件 <code>GB33</code>），支持数据 CD、CUE/BIN 与 MDS/MDF 音频 CD</li>
+<li><strong>网卡</strong>：Realtek RTL8139（默认）</li>
+<li><strong>调制解调器</strong>：可选 Hayes 兼容 <code>hayes-modem</code>，接在 COM1–COM4 之一（默认 COM2），
+内置 AT 命令 + PPP + 独立 Slirp（<code>10.0.3.0/24</code>）</li>
+<li><strong>MIDI</strong>：可选 Roland MPU-401（<code>mpu401</code>，UART 模式，I/O <code>0x330/0x331</code>、
+IRQ 5），MIDI 字节流转发到宿主机 WinMM 输出设备</li>
+<li><strong>超级 I/O</strong>：2× 串口、1× 并口、1× 软驱、PS/2 键鼠</li>
+</ul>
+<p dir="auto">PIRQ[A-D] 默认路由为 <code>10:10:11:11</code>，使用外部 8259 + IOAPIC（<code>has-pic=false</code>）。</p>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-硬件加速whpx" dir="auto">硬件加速（WHPX）</h4></div>
+<p dir="auto">默认使用 TCG（纯软件），CPU 为 Athlon XP 2500+。Windows 上可加
+<code>-accel whpx</code> 使用 WHPX；此时 <code>kt600</code> 的默认 CPU 自动切换为 <code>host</code>，
+向 guest 暴露宿主 CPU 的 SSE2 等指令集，避免 Windows 图形驱动退回慢速
+路径。若仍需模拟 Athlon XP，显式加 <code>-cpu athlon-xp</code> 即可覆盖：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 -M kt600 -accel whpx -cpu athlon-xp ..."><pre>qemu-system-x86_64 -M kt600 -accel whpx -cpu athlon-xp ...</pre></div>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-显示后端sdl--gtk" dir="auto">显示后端（SDL / GTK）</h4></div>
+<p dir="auto">本 fork 同时编入 <strong>SDL</strong> 与 <strong>GTK</strong> 两种显示后端，在没有 <code>-display</code>
+时默认选择 <strong>SDL</strong>（上游默认优先 GTK）。可以显式切换：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 -M kt600 -display gtk ...
+qemu-system-x86_64 -M kt600 -display sdl ..."><pre>qemu-system-x86_64 -M kt600 -display gtk ...
+qemu-system-x86_64 -M kt600 -display sdl ...</pre></div>
+<ul dir="auto">
+<li>SDL 后端由 QEMU 定时器驱动：空闲 30 ms（约 33 fps），有输入事件时
+10 ms。</li>
+<li>GTK 后端按显示器刷新率设置定时器（60 Hz 约 16 ms，即 60 fps），
+适合视频和 3D 游戏。</li>
+<li>Windows 显示属性里看到的是 Voodoo3 模式的场频（60/70 Hz），并非
+窗口实际呈现帧率；若在 SDL 下觉得画面不流畅，可换 <code>-display gtk</code>。</li>
+</ul>
+<p dir="auto">Windows 构建若要包含 GTK，需要 MSYS2 的 <code>mingw-w64-x86_64-gtk3</code>
+（<code>pacman -S mingw-w64-x86_64-gtk3</code>）；未安装时 configure 会自动
+跳过 GTK，只保留 SDL。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-构建" dir="auto">构建</h3></div>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-1-qemu" dir="auto">1. QEMU</h4></div>
+<p dir="auto">需要基于 <strong>QEMU v11.2.0-rc3</strong>（commit <code>f210851c08</code>）。</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone https://github.com/qemu/qemu
+cd qemu
+git checkout f210851c08
+git apply /path/to/patches/qemu-kt600.patch
+# 可选：3dfx Voodoo3 / Banshee PCI 显卡（GPL-2.0-or-later，移植自 86Box）
+git apply /path/to/patches/qemu-voodoo3.patch
+
+mkdir build &amp;&amp; cd build
+../configure --target-list=x86_64-softmmu --disable-docs --disable-werror
+ninja"><pre>git clone https://github.com/qemu/qemu
+<span class="pl-c1">cd</span> qemu
+git checkout f210851c08
+git apply /path/to/patches/qemu-kt600.patch
+<span class="pl-c"><span class="pl-c">#</span> 可选：3dfx Voodoo3 / Banshee PCI 显卡（GPL-2.0-or-later，移植自 86Box）</span>
+git apply /path/to/patches/qemu-voodoo3.patch
+
+mkdir build <span class="pl-k">&amp;&amp;</span> <span class="pl-c1">cd</span> build
+../configure --target-list=x86_64-softmmu --disable-docs --disable-werror
+ninja</pre></div>
+<p dir="auto">Windows 上推荐 MSYS2（<code>MINGW64</code>），并使用 <code>x86_64-elf</code> 交叉工具链构建固件。</p>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-2-固件seaawardbios" dir="auto">2. 固件（SeaAwardBIOS）</h4></div>
+<p dir="auto">使用 <a target="_blank" rel="noopener" href="https://github.com/EastCation/SeaAwardBIOS">SeaAwardBIOS</a>：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone https://github.com/EastCation/SeaAwardBIOS
+cd SeaAwardBIOS
+git apply /path/to/patches/seaawardbios-kt600.patch
+
+make -j16 OUT=out/ CROSS_PREFIX=x86_64-elf- HOSTCC=gcc PYTHON=python3
+# 产物：out/bios.bin（262144 字节）"><pre>git clone https://github.com/EastCation/SeaAwardBIOS
+<span class="pl-c1">cd</span> SeaAwardBIOS
+git apply /path/to/patches/seaawardbios-kt600.patch
+
+make -j16 OUT=out/ CROSS_PREFIX=x86_64-elf- HOSTCC=gcc PYTHON=python3
+<span class="pl-c"><span class="pl-c">#</span> 产物：out/bios.bin（262144 字节）</span></pre></div>
+<p dir="auto">补丁为固件加入 VIA KT600 识别，使其对 <code>1106:3189</code> 使用 i440fx PAM 影子路径。</p>
+<blockquote>
+<p dir="auto">本仓库 <code>bios/bios.bin</code> 是已构建好的固件，可直接使用。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-3-32-位-uefi-固件ovmf-ia32" dir="auto">3. 32 位 UEFI 固件（OVMF IA32）</h4></div>
+<p dir="auto">基于 <a target="_blank" rel="noopener" href="https://github.com/EastCation/moerain-ovmf">EastCation/moerain-ovmf</a>
+（edk2 分支 <code>moerain</code>，commit <code>55b2bd600e</code>）。<code>patches/edk2-kt600-ia32.patch</code>
+恢复 OVMF IA32 平台并加入 MoeRain 开机画面与 VIA 支持：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone https://github.com/EastCation/moerain-ovmf
+cd moerain-ovmf
+git checkout 55b2bd600e
+git apply /path/to/patches/edk2-kt600-ia32.patch
+
+# 先按 edk2 文档准备 BaseTools（Python、NASM、IASL、MSVC 或 GCC）
+# Windows（本构建使用 VS2026，MSVC 14.51）：
+build -a IA32 -t VS2026 -b RELEASE -p OvmfPkg/OvmfPkgIa32.dsc -D FD_SIZE_4MB
+# Linux：
+build -a IA32 -t GCC -b RELEASE -p OvmfPkg/OvmfPkgIa32.dsc -D FD_SIZE_4MB
+# 产物：Build/OvmfIa32/RELEASE_VS2026/FV/OVMF.fd"><pre>git clone https://github.com/EastCation/moerain-ovmf
+<span class="pl-c1">cd</span> moerain-ovmf
+git checkout 55b2bd600e
+git apply /path/to/patches/edk2-kt600-ia32.patch
+
+<span class="pl-c"><span class="pl-c">#</span> 先按 edk2 文档准备 BaseTools（Python、NASM、IASL、MSVC 或 GCC）</span>
+<span class="pl-c"><span class="pl-c">#</span> Windows（本构建使用 VS2026，MSVC 14.51）：</span>
+build -a IA32 -t VS2026 -b RELEASE -p OvmfPkg/OvmfPkgIa32.dsc -D FD_SIZE_4MB
+<span class="pl-c"><span class="pl-c">#</span> Linux：</span>
+build -a IA32 -t GCC -b RELEASE -p OvmfPkg/OvmfPkgIa32.dsc -D FD_SIZE_4MB
+<span class="pl-c"><span class="pl-c">#</span> 产物：Build/OvmfIa32/RELEASE_VS2026/FV/OVMF.fd</span></pre></div>
+<p dir="auto">补丁内容：</p>
+<ul dir="auto">
+<li>恢复 <code>OvmfPkgIa32.dsc</code> / <code>.fdf</code> 及 IA32 相关源文件（上游已移除 IA32 OVMF）。</li>
+<li>加入 <code>MoeRainPkg/BootSplashDxe</code>（Award/AMI 风格 POST 画面、CPU/内存/IDE/PCI 信息）。</li>
+<li>加入 <code>MoeRainPkg/Voodoo3GopDxe</code>：3dfx Voodoo3/Banshee 的原生 UEFI GOP
+驱动（直接设置 32bpp 桌面模式，不依赖 VGA BIOS），在 <code>OvmfPkgIa32.dsc</code>
+和 <code>.fdf</code> 中注册。</li>
+<li>OVMF 识别 KT600 <code>1106:3189</code>：VIA PM base <code>0x4000</code>、ACPI 定时器、复位/关机、
+VT8237 PIRQ 路由。</li>
+<li>修复 IA32 <code>CpuMp.c</code> 中 <code>AllocatePages</code> 的 8 字节写越界（栈上返回地址被清零）。</li>
+<li>IA32 DxeIpl 在无 NX 的 CPU（Athlon XP）上仍建立 PAE 页表，使 CpuDxe 的
+EFI memory attribute 协议可用。</li>
+</ul>
+<blockquote>
+<p dir="auto">本仓库发布包内的 <code>OVMF-IA32.fd</code> 是已构建好的 4 MB 固件。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-运行" dir="auto">运行</h3></div>
+<p dir="auto">启动已安装的 Windows XP：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 \
+  -M kt600 -bios bios.bin -m 512 \
+  -drive if=none,id=hda,format=qcow2,file=winxp.qcow2 \
+  -device ide-hd,drive=hda,bus=ide.0 \
+  -vga std"><pre>qemu-system-x86_64 \
+  -M kt600 -bios bios.bin -m 512 \
+  -drive if=none,id=hda,format=qcow2,file=winxp.qcow2 \
+  -device ide-hd,drive=hda,bus=ide.0 \
+  -vga std</pre></div>
+<p dir="auto">从 ISO 安装 / 启动 Linux：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 \
+  -M kt600 -bios bios.bin -m 512 \
+  -cdrom install.iso \
+  -drive if=none,id=sata0,format=raw,file=sata.img \
+  -device ide-hd,drive=sata0,bus=sata.0"><pre>qemu-system-x86_64 \
+  -M kt600 -bios bios.bin -m 512 \
+  -cdrom install.iso \
+  -drive if=none,id=sata0,format=raw,file=sata.img \
+  -device ide-hd,drive=sata0,bus=sata.0</pre></div>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-磁盘与光驱的默认型号" dir="auto">磁盘与光驱的默认型号</h4></div>
+<p dir="auto">不指定 <code>model=</code> / <code>serial=</code> / <code>ver=</code> 时，<code>kt600</code> 会按真实硬件报告型号，
+方便老系统与驱动识别：</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>model</th>
+<th>固件版本</th>
+<th>序列号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PATA（<code>ide.0</code> / <code>ide.1</code>）</td>
+<td><code>ST380011A</code></td>
+<td><code>3.06</code></td>
+<td><code>5JVxxxxx</code></td>
+</tr>
+<tr>
+<td>SATA（<code>sata.*</code>、<code>sata2.*</code>、AHCI）</td>
+<td><code>WDC WD5000AAKX-00ERMA0</code></td>
+<td><code>01.01A01</code></td>
+<td><code>WD-WCC2Exxxxxxx</code></td>
+</tr>
+<tr>
+<td>光驱（<code>ide-cd</code>）</td>
+<td><code>BENQ DVDROM DD185G</code></td>
+<td><code>GB33</code></td>
+<td><code>BENQxxxxxxxx</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<ul dir="auto">
+<li>ATAPI INQUIRY 按真实光驱拆成 vendor <code>BENQ</code> + product <code>DVDROM DD185G</code>，
+不再固定返回 <code>QEMU</code>。</li>
+<li>SCSI：<code>scsi-hd</code> 默认 <code>SEAGATE</code> / <code>ST336607LC</code>（固件 <code>0003</code>），
+<code>scsi-cd</code> 默认 <code>BENQ</code> / <code>DVDROM DD185G</code>。</li>
+<li>显式指定仍然优先，例如：</li>
+</ul>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="-device ide-cd,drive=cd0,model=&quot;HL-DT-ST DVD-ROM GT30N&quot;,ver=1.00
+-device ide-hd,drive=hda,model=&quot;WDC WD400BB-00JHC0&quot;,serial=&quot;WMAM9xxxxxxx&quot;"><pre>-device ide-cd,drive=cd0,model=<span class="pl-s"><span class="pl-pds">"</span>HL-DT-ST DVD-ROM GT30N<span class="pl-pds">"</span></span>,ver=1.00
+-device ide-hd,drive=hda,model=<span class="pl-s"><span class="pl-pds">"</span>WDC WD400BB-00JHC0<span class="pl-pds">"</span></span>,serial=<span class="pl-s"><span class="pl-pds">"</span>WMAM9xxxxxxx<span class="pl-pds">"</span></span></pre></div>
+<blockquote>
+<p dir="auto">升级后已完成安装的 Windows 可能把磁盘或光驱重新识别一次，属正常现象。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-acpi-电池可选" dir="auto">ACPI 电池（可选）</h4></div>
+<p dir="auto">在 <code>kt600</code> 的启动参数中加上：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="-device battery,charge=85,charging=on"><pre>-device battery,charge=85,charging=on</pre></div>
+<p dir="auto">客体会识别到标准 ACPI 电池（<code>PNP0C0A</code>）。Windows XP 可在「控制面板 →
+电源选项 → 电表」查看，Linux 可读取 <code>/sys/class/power_supply/BAT0/</code>。</p>
+<p dir="auto">在 QEMU 监控台（HMP，例如启动时加 <code>-monitor stdio</code>）中可随时修改：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="change battery on
+change battery off
+change battery 75"><pre lang="text" class="notranslate"><code>change battery on
+change battery off
+change battery 75
+</code></pre></div>
+<p dir="auto"><code>on</code> 开始充电，<code>off</code> 停止充电（低于 100% 时显示为放电），<code>75</code> 将剩余电量设为 75%。
+命令会通过 ACPI 通知客体。电量由监控台手动设定，不会随时间自动变化。
+默认值为 <code>charge=100</code>、<code>charging=off</code>、<code>present=on</code>、<code>iobase=0xb00</code>。
+<code>present=off</code> 表示电池槽为空；修改 <code>iobase</code> 时需选择空闲的 I/O 端口范围。</p>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-silicon-image-sii3114可选bios-启动-sata-盘" dir="auto">Silicon Image SiI3114（可选，BIOS 启动 SATA 盘）</h4></div>
+<p dir="auto"><code>kt600</code> 还内建一颗 Silicon Image SiI3114（PCI <code>1095:3114</code>）4 口 SATA
+控制器，四个口分别对应总线 <code>sata2.0</code>–<code>sata2.3</code>，与主板自带的 VT6420
+相互独立。用卡上的 option ROM 可以让 BIOS 从这些磁盘启动：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 \
+  -M kt600 -bios bios.bin -m 512 \
+  -device sii3114,id=sata2,romfile=/path/to/b5500.bin \
+  -drive if=none,id=s0,format=raw,file=disk0.img \
+  -device ide-hd,drive=s0,bus=sata2.0 \
+  -drive if=none,id=s2,format=raw,file=disk2.img \
+  -device ide-hd,drive=s2,bus=sata2.2 \
+  -boot order=c"><pre>qemu-system-x86_64 \
+  -M kt600 -bios bios.bin -m 512 \
+  -device sii3114,id=sata2,romfile=/path/to/b5500.bin \
+  -drive if=none,id=s0,format=raw,file=disk0.img \
+  -device ide-hd,drive=s0,bus=sata2.0 \
+  -drive if=none,id=s2,format=raw,file=disk2.img \
+  -device ide-hd,drive=s2,bus=sata2.2 \
+  -boot order=c</pre></div>
+<ul dir="auto">
+<li><strong>ROM 不随仓库/发行包提供</strong>：请在 <code>romfile=</code> 中指定自备的 SiI3114
+BIOS。已验证的是 Silicon Image SiI3114 BIOS <strong>5.5.00</strong>
+（<code>b5500.bin</code>，131072 字节）；该文件版权归 Silicon Image。</li>
+<li>BIOS / option ROM 使用合并模式把四个口呈现为两个 IDE 通道：口 0/2
+是通道 0 的主/从，口 1/3 是通道 1 的主/从，由 device/head 的 DEV
+位选择；只接一个盘时任意口都可启动。Linux <code>sata_sil</code> 等原生驱动
+使用 0x80/0xC0/0x280/0x2C0 四个独立 taskfile，无需特殊设置。</li>
+<li>已验证 SeaAwardBIOS 经卡上 ROM 的 Int13 从 <code>sata2.0</code>–<code>sata2.3</code>
+分别启动（四个口各测一次）；Alpine Linux 6.6 下 <code>sata_sil</code> 能同时
+识别四个口并正常 DMA 读取。</li>
+<li>Windows XP / 2000 从该卡启动时，安装阶段需要按 F6 提供 SiI3114
+驱动（Windows 不自带，本包不附带）。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-32-位-uefi-启动" dir="auto">32 位 UEFI 启动</h4></div>
+<p dir="auto">用 <code>OVMF-IA32.fd</code> 替换 <code>-bios</code> 即可走 UEFI 路线（目标系统需自带 32 位
+<code>BOOTIA32.EFI</code>）：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 \
+  -M kt600 -bios OVMF-IA32.fd -m 512 -vga std \
+  -cdrom alpine-x86.iso"><pre>qemu-system-x86_64 \
+  -M kt600 -bios OVMF-IA32.fd -m 512 -vga std \
+  -cdrom alpine-x86.iso</pre></div>
+<p dir="auto">若使用 Voodoo3，把 <code>-vga std</code> 换成 <code>-vga none -device voodoo3-vga</code>：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 \
+  -M kt600 -bios OVMF-IA32.fd -m 512 \
+  -vga none -device voodoo3-vga \
+  -cdrom alpine-x86.iso"><pre>qemu-system-x86_64 \
+  -M kt600 -bios OVMF-IA32.fd -m 512 \
+  -vga none -device voodoo3-vga \
+  -cdrom alpine-x86.iso</pre></div>
+<ul dir="auto">
+<li>固件启动时显示 MoeRain 的 Award/AMI 风格 POST 画面；ESC 可进入
+UEFI Boot Manager，无启动设备时会停在 Boot Manager / UEFI Shell。</li>
+<li>固件内置 <code>MoeRainPkg/Voodoo3GopDxe</code>，UEFI 下无需 Voodoo3 的 VGA BIOS
+（<code>3k12sd.rom</code>）；支持 640×480、800×600、1024×768、1280×1024、
+1600×1200（32bpp）。</li>
+<li>仅支持 32 位 UEFI 系统。Windows XP / 2000 没有 UEFI 启动能力，请继续
+使用 <code>bios.bin</code>。</li>
+<li>已验证 Alpine Linux 3.20 i686 启动到登录提示符（<code>-vga std</code> 与
+<code>voodoo3-vga</code> 两条路径）；UEFI Shell 下 <code>reset -s</code> 可经 VT8237 PM
+正常关机。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-音频ac97--sdl" dir="auto">音频（AC'97 + SDL）</h4></div>
+<p dir="auto">VT8237 的 AC'97 控制器（<code>1106:3059</code>，subsystem <code>1106:4552</code>，VT1612A codec）
+在 Windows 里用 VIA 的 WDM 驱动（<code>VIAUDIO.INF</code>，在 <code>drivers.iso</code> 内）：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 -M kt600 -bios bios.bin -m 512 -audio sdl \
+  -drive if=none,id=hda,format=qcow2,file=winxp.qcow2 \
+  -device ide-hd,drive=hda,bus=ide.0 -boot order=c"><pre>qemu-system-x86_64 -M kt600 -bios bios.bin -m 512 -audio sdl \
+  -drive if=none,id=hda,format=qcow2,file=winxp.qcow2 \
+  -device ide-hd,drive=hda,bus=ide.0 -boot order=c</pre></div>
+<p dir="auto"><code>-audio sdl</code> 使用宿主 SDL 音频后端；也可换成 <code>-audio dsound</code> 或
+<code>-audio wav,path=out.wav</code> 便于抓取输出。装完驱动后设备管理器中的
+“多媒体音频控制器”即消失，系统声音可正常播放。</p>
+<p dir="auto">VT8237 的 MC'97 调制解调器 codec（功能 6，<code>1106:3068</code>）只是一个
+占位设备：Windows 没有对应驱动，Linux <code>via82xx_modem</code> 也要求完整的
+codec 模拟，所以两边都用不起来。若不想在设备管理器里看到它，可以
+关掉：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 -M kt600,mc97=off ..."><pre>qemu-system-x86_64 -M kt600,mc97=off ...</pre></div>
+<p dir="auto">默认仍为 <code>mc97=on</code>，与原板一致；<code>-M kt600,help</code> 可查看该选项。</p>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-cd-音频音频-cd" dir="auto">CD 音频（音频 CD）</h4></div>
+<p dir="auto">本 fork 新增了 <code>cdda</code> 块格式驱动，可以直接挂载音频 CD 镜像：</p>
+<ul dir="auto">
+<li><strong>CUE/BIN</strong>：支持 <code>AUDIO</code>、<code>MODE1/2048</code>、<code>MODE1/2352</code>、
+<code>MODE2/2336</code>、<code>MODE2/2352</code>，以及同一 BIN 内的<strong>混合模式</strong>
+（数据轨 + 音频轨）。</li>
+<li><strong>Alcohol 120% MDS/MDF</strong>：读取 MDS 中的会话/轨道表与 MDF 原始扇区。</li>
+</ul>
+<p dir="auto">描述文件可以被自动识别，因此直接当光驱用即可：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 -M kt600 -bios bios.bin -m 512 -audio sdl \
+  -cdrom /path/to/music.cue ..."><pre>qemu-system-x86_64 -M kt600 -bios bios.bin -m 512 -audio sdl \
+  -cdrom /path/to/music.cue ...</pre></div>
+<p dir="auto">或者显式指定格式与后端：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 -M kt600 -bios bios.bin -m 512 -audio sdl \
+  -drive if=none,id=cd0,format=cdda,file=/path/to/music.mds \
+  -device ide-cd,drive=cd0,bus=ide.1,audiodev=cd \
+  -audiodev sdl,id=cd ..."><pre>qemu-system-x86_64 -M kt600 -bios bios.bin -m 512 -audio sdl \
+  -drive if=none,id=cd0,format=cdda,file=/path/to/music.mds \
+  -device ide-cd,drive=cd0,bus=ide.1,audiodev=cd \
+  -audiodev sdl,id=cd ...</pre></div>
+<p dir="auto">要点：</p>
+<ul dir="auto">
+<li>
+<p dir="auto"><strong>数字播放</strong>：Windows Me 的 Windows Media Player 7 会用 ATAPI
+<code>READ CD (0xBE)</code> 以 2352 字节原始扇区读取音频，再交给 guest 的
+AC'97 输出。也就是说，音量/静音由 guest 的混音器控制，与真实光驱
+的数字输出一致。</p>
+</li>
+<li>
+<p dir="auto"><strong>模拟播放</strong>：<code>PLAY AUDIO</code> 系列命令与 <code>PAUSE/RESUME</code>、<code>STOP</code> 也已
+实现。这条路径的声音直接由宿主机后端播放，用 <code>ide-cd</code> 的
+<code>audiodev=</code> 选择后端（不写时使用 <code>-audio</code> 的默认后端），不经过
+guest 的 AC'97 混音器。</p>
+</li>
+<li>
+<p dir="auto">已实现 <code>READ TOC</code> 的格式 0/1/2（含 A0/A1/A2 与 lead-out）、
+<code>READ DISC INFORMATION</code>、<code>READ SUBCHANNEL</code>（格式 0/1/2）、
+<code>READ CD</code>、<code>SEEK</code> 等命令；TOC 时间、轨道控制位（数据/音频）、
+暂停与播放状态均按 MMC 规范返回。</p>
+</li>
+<li>
+<p dir="auto">整张光盘仍以 2048 字节逻辑扇区呈现：数据轨道可以正常读文件和
+启动；音频轨道与预间隙（pregap）在 2048 字节视图里读出为 0。</p>
+</li>
+<li>
+<p dir="auto">预间隙：CUE 中 <code>INDEX 00</code> 的数据在 BIN 内时可直接读出；MDS 的
+pregap 不在 MDF 内，按规范以静音扇区补齐。</p>
+</li>
+<li>
+<p dir="auto">可用 <code>qemu-img info -f cdda disc.cue</code> 检查解析出的总扇区数：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-img info -f cdda music.cue
+# file format: cdda
+# virtual size: ..."><pre>qemu-img info -f cdda music.cue
+<span class="pl-c"><span class="pl-c">#</span> file format: cdda</span>
+<span class="pl-c"><span class="pl-c">#</span> virtual size: ...</span></pre></div>
+</li>
+<li>
+<p dir="auto">已验证：Windows Me + WMP7 能读出 8 轨音频 CD 的完整 TOC 并播放；
+暂停/继续/停止、轨道跳转正常。合成的 CUE/MDS 测试盘（440 Hz /
+880 Hz 正弦）在 guest 内录到的 PCM 频率与镜像内容一致，确认
+MDS/MDF 偏移与 CUE 混合模式偏移都正确。</p>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-mpu-401-midi可选" dir="auto">MPU-401 MIDI（可选）</h4></div>
+<p dir="auto"><code>kt600</code> 带一个 Roland MPU-401（UART 模式）ISA 设备，但默认不实例化，
+需要时用 <code>-device mpu401</code> 加上。端口 <code>0x330/0x331</code>，默认 IRQ 5（IRQ 9
+在这台机型上被 ACPI SCI 占用）。guest 写入数据端口的 MIDI 字节流
+（支持 running status、SysEx、realtime 消息）会转发到宿主机 MIDI 输出：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 -M kt600 -bios bios.bin -m 512 \
+  -device mpu401,output=3 ..."><pre>qemu-system-x86_64 -M kt600 -bios bios.bin -m 512 \
+  -device mpu401,output=3 ...</pre></div>
+<ul dir="auto">
+<li>
+<p dir="auto"><code>output</code> 是宿主机 WinMM MIDI 输出编号。省略时，QEMU 在启动时
+（POST 之前）于控制台列出本机设备并等待输入：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="======Please choose a mpu401 output=====
+[0] MoeRain AWE64 Platinum FM Synth
+[1] MoeRain AWE64 Platinum Synth
+...
+[3] Microsoft GS Wavetable Synth
+...
+========================================
+enter a number:"><pre class="notranslate"><code>======Please choose a mpu401 output=====
+[0] MoeRain AWE64 Platinum FM Synth
+[1] MoeRain AWE64 Platinum Synth
+...
+[3] Microsoft GS Wavetable Synth
+...
+========================================
+enter a number:
+</code></pre></div>
+<p dir="auto">若 stdin 不是控制台（自动化或无控制台启动），会自动选择 0；也可设
+<code>QEMU_MPU401_PROMPT=1</code> 强制显示选择列表。</p>
+</li>
+<li>
+<p dir="auto">其它属性：<code>iobase=0x330</code>（默认）、<code>irq=5</code>（默认）；<code>-device mpu401,help</code>
+可查看全部属性。</p>
+</li>
+<li>
+<p dir="auto">仅实现 MIDI 输出（host → 音源），没有 MIDI IN，也没有完整的智能模式
+命令集。Windows 2000/XP 需安装“MPU-401 Compatible MIDI Device”
+（I/O <code>0x330</code>、IRQ 5）；Linux 用 <code>snd-mpu401</code>。</p>
+</li>
+<li>
+<p dir="auto"><strong>客户机计时（v0.4.6 修复）</strong>：Windows 9x/Me 打开 MIDI 后会把定时器
+切到 1 kHz；本机型会把每个 PIT 中断完整送达客户机，MIDI 播放速度与
+真实时间一致（此前可能只有约一半速度，音高正常）。</p>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-拨号调制解调器hayes-modem" dir="auto">拨号调制解调器（<code>hayes-modem</code>）</h4></div>
+<p dir="auto"><code>kt600</code> 附带一个 Hayes 兼容的内置调制解调器：它是标准 16550 串口 +
+AT 命令 + PPP（LCP/IPCP）实现，每个实例自带一份独立 Slirp，拨通后
+即可直接访问网络（含 DNS）。运行时脚本默认已启用：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 -M kt600 -bios bios.bin -m 512 \
+  -serial null -device hayes-modem,attach=COM2"><pre>qemu-system-x86_64 -M kt600 -bios bios.bin -m 512 \
+  -serial null -device hayes-modem,attach=COM2</pre></div>
+<ul dir="auto">
+<li><code>attach=COM1..COM4</code> 选择串口（默认 <strong>COM2</strong>）；<code>-serial null</code> 只是
+占住 COM1，避免它被当成串口控制台。</li>
+<li>拨号：电话号码填 <code>0</code>（或 <code>0.0.0.0</code>）即可。<code>ATDT0</code> 会立即 <code>CONNECT</code>
+并进入 PPP 数据模式；这些 <code>0</code> 只是占位号码，不做真实呼叫。</li>
+<li>Windows 2000/XP：在“电话和调制解调器选项 → 调制解调器 → 添加”中
+选择“标准 33600 bps 调制解调器”，端口选 <strong>COM2</strong>；然后新建拨号连接，
+号码填 <code>0</code> 即可。连接成功后 <code>ipconfig</code> 会看到 PPP 适配器
+<code>10.0.3.15</code>，网关 <code>10.0.3.2</code>，DNS <code>10.0.3.3</code>。</li>
+<li>Linux：用 <code>pppd</code> 在该串口上执行 <code>ATDT0</code> 初始化即可，会得到
+<code>10.0.3.15 / 10.0.3.2</code>（已用 Alpine + pppd 2.5 验证）。</li>
+<li>调试：给设备加 <code>debug=true</code>，AT 命令和 LCP/IPCP 协商会打印到 stderr。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-3dfx-voodoo3可选" dir="auto">3dfx Voodoo3（可选）</h4></div>
+<p dir="auto"><code>patches/qemu-voodoo3.patch</code> 加入 <code>voodoo3</code> 与 <code>voodoo3-vga</code> 两个 PCI 设备
+（移植自 <a target="_blank" rel="noopener" href="https://github.com/Falke3434/QEmu-3Dfx-Voodoo-3-Port">QEmu-3Dfx-Voodoo-3-Port</a>，
+原始实现来自 86Box，GPL-2.0-or-later）。<code>voodoo3-vga</code> 默认启用 legacy VGA，
+可直接作为唯一主显卡使用，无需 <code>-vga</code>：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="qemu-system-x86_64 -M kt600 -bios bios.bin -m 512 \
+  -device voodoo3-vga,romfile=/path/to/3k12sd.rom \
+  -drive if=none,id=hda,format=qcow2,file=winxp.qcow2 \
+  -device ide-hd,drive=hda,bus=ide.0 -boot order=c"><pre>qemu-system-x86_64 -M kt600 -bios bios.bin -m 512 \
+  -device voodoo3-vga,romfile=/path/to/3k12sd.rom \
+  -drive if=none,id=hda,format=qcow2,file=winxp.qcow2 \
+  -device ide-hd,drive=hda,bus=ide.0 -boot order=c</pre></div>
+<ul dir="auto">
+<li>ROM <strong>不随仓库/发行包提供</strong>，请自备 Voodoo3 BIOS（例如 V3 3000 的
+<code>3k12sd.rom</code>，64 KB）。</li>
+<li>默认 <code>model=3</code>（V3 3000）；V3 2000 的 BIOS 用 <code>model=2</code>。</li>
+<li>XP/2000 安装阶段的 VGA/VESA 文本界面可用；装完系统后需自行安装 3dfx 驱动。</li>
+<li>普通 <code>voodoo3</code> 设备是纯 3D 加速卡（<code>legacy-vga</code> 默认关闭），可作为第二块卡。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-已知限制--近似项" dir="auto">已知限制 / 近似项</h3></div>
+<p dir="auto">本项目追求“行为真实”，但以下部分为近似实现，并非逐寄存器复刻：</p>
+<ul dir="auto">
+<li><strong>北桥</strong>：KT600 用 i440fx 子类实现（PCI ID 为 <code>1106:3189</code>），影子寄存器沿用
+i440fx 的 PAM（0x59），而非真实的 VIA 北桥寄存器。</li>
+<li><strong>电源管理</strong>：复用 VT82C686B 的 VIA PM，而非 VT8237 的完整实现。</li>
+<li><strong>SATA（VT6420）</strong>：采用 VT6420 寄存器布局（BAR5 为 256 字节 I/O 窗口，两个 SATA
+端口各占 128 字节），以便 <code>sata_via</code> 的 vt6420 驱动与 Windows <code>viamraid</code>
+驱动绑定。Windows 驱动用 <code>IN</code>/<code>OUT</code> 访问 SStatus/SControl，因此 BAR5 必须
+声明为 I/O 空间；若声明为 MMIO，<code>IN</code> 会读到 <code>0xff</code>（DET=0xf），驱动会
+误判每个通道都有设备并最终以 Code 10 失败。两个 SATA 通道共享一条 PCI
+INTx，机型复位时随 PIRQ 路由把 IRQ 10/11 设为电平触发（8259 ELCR），
+与真实 BIOS 的行为一致。</li>
+<li><strong>SATA（SiI3114）</strong>：寄存器布局按 Linux <code>sata_sil</code> 的 <code>sil_port[]</code>
+实现；BIOS 合并模式按 device/head 的 DEV 位把 0x80/0xC0 映射到
+口 0/1 或 2/3。SStatus 在接盘时固定返回 0x113，未做真实的链路
+训练/错误注入。option ROM 与 Windows 驱动均需自备。</li>
+<li><strong>USB</strong>：EHCI/UHCI companion 拓扑按 VT8237 组织，但控制器模型来自通用 EHCI/UHCI。</li>
+<li><strong>MPU-401</strong>：实现 UART 模式与 MIDI 输出，智能模式只处理常用的复位、
+UART 切换和版本查询；没有 MIDI IN，也没有宿主 MIDI 输入的转发。</li>
+<li><strong>UEFI 固件</strong>：OVMF IA32 的 VIA 适配只覆盖 PM 定时器、复位/关机、PIRQ
+路由与 KT600 识别；其余仍按 i440fx/q35 平台逻辑运行。固件为 32 位，
+不能启动 x64 UEFI 系统。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-关于真实-bioshkt600lv140bin" dir="auto">关于真实 BIOS（<code>Hkt600lv140.bin</code>）</h4></div>
+<p dir="auto">真实的 H-KT600L BIOS 是<strong>压缩的 Award 6.00 镜像</strong>：</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>偏移</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00016</code></td>
+<td>主板标识 <code>HKT600L.V14</code>（压缩流中的字面量）</td>
+</tr>
+<tr>
+<td><code>0x37400</code></td>
+<td><code>= Award Decompression Bios =</code>（解压器）</td>
+</tr>
+<tr>
+<td><code>0x3E000</code></td>
+<td><code>Award BootBlock BIOS v1.0</code>（8 KB 引导块）</td>
+</tr>
+<tr>
+<td><code>0x3FFE8</code></td>
+<td>Award BIOS ID <code>6A6LY00GC</code></td>
+</tr>
+<tr>
+<td>压缩模块</td>
+<td><code>ACPITBL.BIN</code>、<code>awardext.rom</code>、<code>awardeyt.rom</code>、<code>AwardBmp.bmp</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">该镜像<strong>无法在 QEMU 中直接启动</strong>：其引导块需要解压主镜像到真实的 KT600 北桥
+影子 RAM 并校验，而本机型使用 i440fx 近似的 PAM，引导块写入的是真实 VIA 北桥
+寄存器，影子 RAM 不会被正确启用，因此停在 <code>BIOS ROM checksum error</code>。这不是单纯
+的校验和字节问题（已测试文件末尾、<code>0x1FFFF</code>、<code>0x2FFFF</code> 均无效）。</p>
+<p dir="auto">因此本机型使用 <strong>SeaAwardBIOS</strong> 作为固件，真实 BIOS 仅作为参考
+（板名、Award ID、ACPI 表所在模块）。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-致谢" dir="auto">致谢</h3></div>
+<ul dir="auto">
+<li><a target="_blank" href="https://www.qemu.org/" rel="nofollow noopener">QEMU</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/EastCation/SeaAwardBIOS">SeaAwardBIOS</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Falke3434/QEmu-3Dfx-Voodoo-3-Port">QEmu-3Dfx-Voodoo-3-Port</a>（Voodoo3 设备，GPL-2.0-or-later）</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/86Box/86Box">86Box</a>（Voodoo3/Banshee 原始设备模型）</li>
+<li><a target="_blank" href="https://theretroweb.com/motherboards/s/top-star-h-kt600l" rel="nofollow noopener">The Retro Web — Top Star H-KT600L</a></li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-许可证" dir="auto">许可证</h3></div>
+<p dir="auto">QEMU 补丁遵循 <strong>GPL-2.0-or-later</strong>（与 QEMU 一致）。SeaAwardBIOS 补丁遵循其
+上游许可证。详见 <a target="_blank" rel="noopener" href="https://github.com/EastCation/qemu-kt600/blob/master/NOTICE.md">NOTICE.md</a>。</p>
+</article></div>
   
   
 </article>

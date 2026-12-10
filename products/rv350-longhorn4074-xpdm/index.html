@@ -13,7 +13,7 @@
   
   <link rel="stylesheet" href="/quadimension/theme.css">
   <script src="/quadimension/theme.js" defer></script>
-<meta name="generator" content="Hexo 8.1.2"></head>
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/product-readmes.css"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
   
@@ -98,7 +98,97 @@
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/rv350-longhorn4074-xpdm">GitHub 仓库</a></li>
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/rv350-longhorn4074-xpdm/releases">下载驱动</a></li>
 </ul>
-</div>
+
+<article class="product-readme" aria-label="项目 README"><p class="product-readme-origin"><a target="_blank" rel="noopener" href="https://github.com/EastCation/rv350-longhorn4074-xpdm/blob/main/README.md">在 GitHub 查看 README</a></p><div class="markdown-heading" dir="auto"><h2 id="user-content-rv350-xpdm-display-driver-for-windows-longhorn-4074-qemu-rv350-vga" dir="auto">RV350 XPDM display driver for Windows Longhorn 4074 (QEMU <code>rv350-vga</code>)</h2></div>
+<p dir="auto">An experimental XPDM display driver that brings up a <strong>1024×768×32</strong> linear
+framebuffer on the <strong>emulated ATI RV350 (Radeon 9600, PCI 1002:4150)</strong> used by a
+custom QEMU fork (<code>rv350-vga</code>), inside <strong>Windows Longhorn 4074</strong>.</p>
+<blockquote>
+<p dir="auto"><strong>Status: WORKING 2D (1024×768×32). Aero / DWM: NOT achieved.</strong>
+See "What works / what doesn't" below before you get excited.</p>
+</blockquote>
+<p dir="auto">中文简介：这是一个给 QEMU 模拟 ATI RV350 (<code>rv350-vga</code>) 用的 Longhorn 4074 XPDM
+显示驱动，能把系统稳定跑在 1024×768×32 桌面（不回退 VGA）。<strong>Aero/DWM 未实现</strong>。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-what-works--what-doesnt" dir="auto">What works / what doesn't</h3></div>
+<p dir="auto">Works:</p>
+<ul dir="auto">
+<li>Stable 1024×768×32 desktop on Longhorn 4074, no fallback to 640×480×4.</li>
+<li>Clean build (no debug breadcrumbs), signed package in <code>prebuilt/</code>.</li>
+<li>Registry default display mode can be pinned to 1024×768x32@60.</li>
+</ul>
+<p dir="auto">Does <strong>not</strong> work (and why):</p>
+<ul dir="auto">
+<li><strong>Aero / DWM.</strong> 4074 DWM needs a hardware-accelerated D3D9 HAL exposed through the
+XPDM display driver. A hand-written DDraw/D3D HAL was tried, but the 4074 DDraw
+runtime marks it <code>DDCAPS_NOHARDWARE</code> and never uses it (<code>tools/ddprobe.cpp</code> proves
+this). A standalone full D3D driver instead crashes win32k (<code>0x8E</code>, see
+<code>docs/DIAGNOSIS.md</code>). Newer builds (e.g. 5112) require a WDDM driver, but the public
+5112 LDK ships no user-mode D3D (UMD) DDI headers.</li>
+<li>Running a real/vendor ATI driver on the emulated RV350 is unlikely: the emulation
+is not faithful enough and its upstream author has not demonstrated a native driver.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-hardware--host-requirements" dir="auto">Hardware / host requirements</h3></div>
+<ul dir="auto">
+<li><a target="_blank" rel="noopener" href="https://github.com/EastCation/qemu-radeon">qemu-radeon</a> — a QEMU fork that
+emulates the ATI RV350 (2D+3D). Its <code>rv350-vga</code> device is what this driver
+targets; the RV350 model lives in <code>hw/display/rv350_*.c</code> there.</li>
+<li>RV350 VGA BIOS ROM (<code>56214.rom</code>) for <code>-device rv350-vga,romfile=...</code>.</li>
+<li>SeaBIOS pflash <code>bios.bin</code> + <code>nvram.bin</code> (keyboard works in ntldr this way).</li>
+<li>Windows Longhorn 4074 installed on a disk image.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-repository-layout" dir="auto">Repository layout</h3></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="src/miniport/   rv350 XPDM miniport (original code, MIT)
+src/display/    how to build the display DLL from the WDK framebuf sample
+inf/            rv350.inf
+prebuilt/       signed rv350.sys + vgpu_fb.dll + rv350.cat + rv350.inf
+tools/          deploy / registry / run scripts, ddprobe.cpp diagnostics
+docs/           PROGRESS.md (full log), DIAGNOSIS.md (crash/DDraw findings)"><pre class="notranslate"><code>src/miniport/   rv350 XPDM miniport (original code, MIT)
+src/display/    how to build the display DLL from the WDK framebuf sample
+inf/            rv350.inf
+prebuilt/       signed rv350.sys + vgpu_fb.dll + rv350.cat + rv350.inf
+tools/          deploy / registry / run scripts, ddprobe.cpp diagnostics
+docs/           PROGRESS.md (full log), DIAGNOSIS.md (crash/DDraw findings)
+</code></pre></div>
+<p dir="auto">The display DLL is built from the <strong>Microsoft WDK 4074 <code>framebuf</code> sample</strong> with two
+changes (TARGETNAME/DLL_NAME → <code>vgpu_fb</code>, and a "fall back to the single supported
+mode" fix). The sample sources are <strong>not</strong> redistributed here; see <code>src/display/README.md</code>.</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-build" dir="auto">Build</h3></div>
+<p dir="auto">Miniport (Longhorn 4074 DDK, free WLH x86):</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="call F:\WINDDK\4074\bin\setenv.bat F:\WINDDK\4074 x86 fre wlh
+cd src\miniport
+build -cZ"><pre class="notranslate"><code>call F:\WINDDK\4074\bin\setenv.bat F:\WINDDK\4074 x86 fre wlh
+cd src\miniport
+build -cZ
+</code></pre></div>
+<p dir="auto">Display DLL: see <code>src/display/README.md</code>.</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-install-offline-recommended" dir="auto">Install (offline, recommended)</h3></div>
+<p dir="auto">Deploying files into a running Windows is unreliable (DriverStore/file locks). Prefer
+mounting the VM disk offline and copying <code>rv350.sys</code> → <code>Windows\System32\drivers\</code> and
+<code>vgpu_fb.dll</code> → <code>Windows\System32\</code>, then run <code>chkdsk /f</code> before dismounting. See
+<code>tools/deploy_rv350.ps1</code>.</p>
+<p dir="auto">Default mode: set <code>DefaultSettings.XResolution/YResolution/BitsPerPel/VRefresh</code> to
+1024/768/32/60 for the display adapter (see <code>tools/regmode.ps1</code>). <code>inf/rv350.inf</code>
+also sets these.</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-signing" dir="auto">Signing</h3></div>
+<p dir="auto"><code>prebuilt/</code> is signed with a <strong>self-signed</strong> certificate (not trusted by default).
+For a real install you must either enable test-signing, install the certificate into
+the trusted store, or re-sign with your own key.</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-related-projects" dir="auto">Related projects</h3></div>
+<ul dir="auto">
+<li><a target="_blank" rel="noopener" href="https://github.com/EastCation/qemu-radeon">qemu-radeon</a> — the QEMU fork whose
+emulated ATI RV350 (<code>rv350-vga</code>, 2D+3D) this display driver runs on.
+Prebuilt Windows x86 binary:
+<a target="_blank" rel="noopener" href="https://github.com/EastCation/qemu-radeon/releases/tag/v11.1.50-rv350-win32">v11.1.50-rv350-win32</a>.</li>
+<li><a target="_blank" href="https://longhorn.ms/" rel="nofollow noopener">longhorn.ms</a> — Longhorn desktop-compositing reference
+(the VMware-based working path).</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-disclaimer" dir="auto">Disclaimer</h3></div>
+<p dir="auto">Experimental, for research/nostalgia. No warranty. Not affiliated with Microsoft or
+AMD/ATI. Use at your own risk; keep a backup of your VM disk.</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-license" dir="auto">License</h3></div>
+<p dir="auto">Your/original code in this repo is MIT (<code>LICENSE</code>). The <code>prebuilt/vgpu_fb.dll</code> and any
+build of the display DLL are derivatives of a Microsoft WDK sample; see <code>NOTICE</code>.</p>
+</article></div>
   
   
 </article>

@@ -13,7 +13,7 @@
   
   <link rel="stylesheet" href="/quadimension/theme.css">
   <script src="/quadimension/theme.js" defer></script>
-<meta name="generator" content="Hexo 8.1.2"></head>
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/product-readmes.css"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
   
@@ -97,7 +97,130 @@
 <ul>
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/NES-Emulator">GitHub 仓库</a></li>
 </ul>
-</div>
+
+<article class="product-readme" aria-label="项目 README"><p class="product-readme-origin"><a target="_blank" rel="noopener" href="https://github.com/EastCation/NES-Emulator/blob/main/README.md">在 GitHub 查看 README</a></p><div class="markdown-heading" dir="auto"><h2 id="user-content-nes-emulator" dir="auto">NES Emulator</h2></div>
+<p dir="auto">这是一个用 Rust 编写的简易 NES（任天堂娱乐系统）模拟器，目标是提供一个可运行的教育型模拟器核心，支持 ROM 加载、画面渲染、音频输出和按键输入。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-功能概览" dir="auto">功能概览</h3></div>
+<ul dir="auto">
+<li>兼容基本的 NES CPU 执行循环</li>
+<li>PPU 帧缓冲渲染</li>
+<li>APU 音频输出</li>
+<li>读取 .nes ROM 文件</li>
+<li>键盘 / XInput 游戏手柄输入</li>
+<li>窗口化显示与缩放</li>
+<li>支持导出一段帧为 PNG 图片</li>
+<li>自带单元测试，用于验证核心逻辑</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-项目结构" dir="auto">项目结构</h3></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content=".
+├── Cargo.toml
+├── LICENSE
+├── src/
+│   ├── apu.rs
+│   ├── audio.rs
+│   ├── bus.rs
+│   ├── cartridge.rs
+│   ├── controller.rs
+│   ├── cpu.rs
+│   ├── emulator.rs
+│   ├── input.rs
+│   ├── main.rs
+│   └── ppu.rs
+└── target/"><pre lang="text" class="notranslate"><code>.
+├── Cargo.toml
+├── LICENSE
+├── src/
+│   ├── apu.rs
+│   ├── audio.rs
+│   ├── bus.rs
+│   ├── cartridge.rs
+│   ├── controller.rs
+│   ├── cpu.rs
+│   ├── emulator.rs
+│   ├── input.rs
+│   ├── main.rs
+│   └── ppu.rs
+└── target/
+</code></pre></div>
+<p dir="auto">关键模块说明：</p>
+<ul dir="auto">
+<li><code>src/main.rs</code>：程序入口，负责命令行参数处理、窗口创建和主循环。</li>
+<li><code>src/emulator.rs</code>：模拟器核心对象，封装 CPU 与总线执行逻辑。</li>
+<li><code>src/cpu.rs</code>：CPU 指令执行。</li>
+<li><code>src/ppu.rs</code>：图像处理与帧缓冲。</li>
+<li><code>src/apu.rs</code>、<code>src/audio.rs</code>：音频生成与输出。</li>
+<li><code>src/cartridge.rs</code>：ROM 解析。</li>
+<li><code>src/bus.rs</code>：存储总线与设备挂载。</li>
+<li><code>src/input.rs</code>、<code>src/controller.rs</code>：输入映射。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-环境要求" dir="auto">环境要求</h3></div>
+<ul dir="auto">
+<li>Rust 稳定版工具链</li>
+<li>支持 <code>edition = "2024"</code> 的 Cargo 环境</li>
+<li>需要可用的显示窗口能力（窗口化输出）</li>
+<li>可选：游戏手柄 / XInput 支持</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-构建" dir="auto">构建</h3></div>
+<p dir="auto">在项目根目录执行：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo build --release"><pre>cargo build --release</pre></div>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-运行" dir="auto">运行</h3></div>
+<p dir="auto">启动模拟器并加载 ROM：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo run --release  path/to/rom.nes"><pre>cargo run --release  path/to/rom.nes</pre></div>
+<p dir="auto">可选提供窗口缩放参数：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo run --release path/to/rom.nes 2"><pre>cargo run --release path/to/rom.nes 2</pre></div>
+<p dir="auto">当前实现中，缩放参数可取 <code>1</code>、<code>2</code>、<code>3</code>、<code>4</code>，分别对应大约 <code>1x</code>、<code>2x</code>、<code>4x</code>、<code>8x</code> 的窗口缩放。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-生成-png-画面输出" dir="auto">生成 PNG 画面输出</h3></div>
+<p dir="auto">该项目支持直接导出一段帧作为图片：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo run --release -- --dump path/to/rom.nes 120 output.png"><pre>cargo run --release -- --dump path/to/rom.nes 120 output.png</pre></div>
+<p dir="auto">示例含义：</p>
+<ul dir="auto">
+<li><code>--dump</code>：进入导出模式</li>
+<li><code>path/to/rom.nes</code>：ROM 文件路径</li>
+<li><code>120</code>：模拟的帧数</li>
+<li><code>output.png</code>：输出 PNG 文件路径</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-控制说明" dir="auto">控制说明</h3></div>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-键盘控制" dir="auto">键盘控制</h4></div>
+<ul dir="auto">
+<li><code>方向键</code>：移动</li>
+<li><code>Z</code>：A</li>
+<li><code>X</code>：B</li>
+<li><code>A</code> / <code>S</code>：Turbo A / Turbo B</li>
+<li><code>Enter</code>：Start</li>
+<li><code>Shift</code>：Select</li>
+<li><code>Esc</code>：退出</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-游戏手柄控制" dir="auto">游戏手柄控制</h4></div>
+<ul dir="auto">
+<li><code>D-Pad</code>：移动</li>
+<li><code>A / B</code>：A / B</li>
+<li><code>X / Y</code>：Turbo A / Turbo B</li>
+<li><code>Start / Select</code>：开始 / 选择</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-测试" dir="auto">测试</h3></div>
+<p dir="auto">运行测试：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo test"><pre>cargo <span class="pl-c1">test</span></pre></div>
+<p dir="auto">项目中已包含一些基础单元测试，用于验证 CPU 执行与帧循环行为。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-许可协议" dir="auto">许可协议</h3></div>
+<p dir="auto">本项目使用 MIT License。详细内容见 <a target="_blank" rel="noopener" href="https://github.com/EastCation/NES-Emulator/blob/main/LICENSE">LICENSE</a>。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-说明" dir="auto">说明</h3></div>
+<p dir="auto">这是一个学习与实验性质的 NES 模拟器，适合用于理解：</p>
+<ul dir="auto">
+<li>CPU 指令执行</li>
+<li>PPU 渲染流程</li>
+<li>APU 音频生成</li>
+<li>存储映射与总线架构</li>
+<li>手柄和键盘输入处理</li>
+</ul>
+<p dir="auto">如果你想继续扩展这个项目，可以从以下方向入手：</p>
+<ol dir="auto">
+<li>增加更多 Mapper 支持</li>
+<li>完善更完整的 PPU 逻辑</li>
+<li>增加更稳定的音频同步</li>
+<li>添加调试器和反汇编能力</li>
+<li>支持更多 ROM 类型与兼容性优化</li>
+</ol>
+</article></div>
   
   
 </article>

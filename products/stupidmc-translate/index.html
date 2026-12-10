@@ -13,7 +13,7 @@
   
   <link rel="stylesheet" href="/quadimension/theme.css">
   <script src="/quadimension/theme.js" defer></script>
-<meta name="generator" content="Hexo 8.1.2"></head>
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/product-readmes.css"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
   
@@ -98,7 +98,142 @@
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/StupidMC-Translate">资源包 GitHub 仓库</a> · <a target="_blank" rel="noopener" href="https://modrinth.com/resourcepack/stupid-mc-translate-chn">Modrinth</a> · <a target="_blank" rel="noopener" href="https://github.com/EastCation/StupidMC-Translate/releases">发布记录</a></li>
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/StupidMC-Mod">模组版</a> · <a target="_blank" rel="noopener" href="https://github.com/EastCation/StupidMC-Datapack">数据包</a> · <a target="_blank" rel="noopener" href="https://github.com/EastCation/StupidMC-Updater">更新器</a></li>
 </ul>
-</div>
+
+<article class="product-readme" aria-label="项目 README"><p class="product-readme-origin"><a target="_blank" rel="noopener" href="https://github.com/EastCation/StupidMC-Translate/blob/main/README.MD">在 GitHub 查看 README</a></p><p dir="auto"><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/497d3c8b4bd1cc32104e4ac0bdfc3a67e92c08713edb51184d2ad9a58872b597/68747470733a2f2f66696c65732e6d6f657261696e2e636e2f662f6e7a497a2f62616e6e65722e706e67"><img src="https://camo.githubusercontent.com/497d3c8b4bd1cc32104e4ac0bdfc3a67e92c08713edb51184d2ad9a58872b597/68747470733a2f2f66696c65732e6d6f657261696e2e636e2f662f6e7a497a2f62616e6e65722e706e67" alt="&quot;baner&quot;" data-canonical-src="https://files.moerain.cn/f/nzIz/banner.png" style="max-width: 100%;" loading="lazy"></a></p>
+<div class="markdown-heading" dir="auto"><h2 id="user-content-stupidmc-translate沙雕翻译包源码库" dir="auto">StupidMC Translate——沙雕翻译包源码库</h2></div>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-moerain-codeopen-project已列入萌雨社开源计划" dir="auto">MoeRain Codeopen Project/已列入萌雨社开源计划</h3></div>
+<blockquote>
+<p dir="auto"><a target="_blank" rel="noopener" href="https://github.com/EastCation/StupidMC-Translate/blob/main/README_EN.MD">英文文档</a>
+<a target="_blank" rel="noopener" href="https://github.com/EastCation/StupidMC-Translate/blob/main/README_EN.MD">English docs</a></p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-介绍" dir="auto">介绍</h3></div>
+<p dir="auto">这是辉夜星瞳与萌雨社的作品——沙雕翻译包。本翻译包具有跟APT一样的强大力量。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-与其他模组的兼容性" dir="auto">与其他模组的兼容性</h3></div>
+<blockquote>
+<p dir="auto">您知道吗？在一般情况下，资源包翻译文件优先级大于模组翻译的优先级</p>
+</blockquote>
+<p dir="auto">为了更好的体验，沙雕翻译包目前正在尝试兼容部分模组的翻译，目前支持情况如下：</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>模组名称</th>
+<th>兼容情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bedrockify</td>
+<td>兼容加载提示</td>
+</tr>
+<tr>
+<td>Modmenu（模组菜单）</td>
+<td>考虑兼容中</td>
+</tr>
+<tr>
+<td>Sodium（钠）</td>
+<td>已完全兼容</td>
+</tr>
+<tr>
+<td>IRIS（鸢尾花光影加载器）</td>
+<td>已完全兼容</td>
+</tr>
+<tr>
+<td><del>quickbackupmulti（多槽位备份）</del></td>
+<td><del>与作者讨论后无果，遂取消兼容</del></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><em>其他模组或多或少会兼容其在模组菜单的介绍，由于此类模组名字太多，遂不列举</em></p>
+<ul dir="auto">
+<li>
+<p dir="auto">您也可以开一个issue，请求翻译包加上你喜欢的模组的翻译。</p>
+<ul dir="auto">
+<li>
+<p dir="auto">由于作者不是很喜欢使用Forge，所以Forge上的独占模组可能将不会被兼容。</p>
+</li>
+<li>
+<p dir="auto">您提交的新的模组翻译将随下一个版本（绝大部分是正式版）进行发布，如果您的模组不兼容发布的版本，请手动修改pack.mcmeta以手动兼容</p>
+</li>
+</ul>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-文件结构" dir="auto">文件结构</h3></div>
+<p dir="auto">当前版本的沙雕翻译包文件结构如下所示。（*表示下载后可自行删除，不影响使用）</p>
+<div class="highlight highlight-source-python notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="
+ <ROOT>
+    <pack.mcmeta>#资源包元文件，删除将导致资源包不可用
+    [assets]
+        [bedrockify]#兼容Bedrockify的模块
+            [lang]
+                <zh_cn.json>
+        [iris]
+            [lang]
+                <zh_cn.json>
+        [sodium]
+            [lang]
+                <zh_cn.json>
+        [minecraft]#原版兼容Minecraft的模块
+            [lang]#语言文件
+                *<en_us.json>#英文原版语言文件（可能过时）
+                <zh_cn.json>#沙雕翻译包核心——中文语言文件
+                *<zh_cn-233.json>#旧版社区语言文件，未翻译完
+            [texts]#通用文本文件（例如终末之诗和演职员表）
+                <credits.json>#现在的演职员表
+                <credits.txt>#为向下兼容打造的旧版演职员表（停止更新）
+                <end.txt>#终末之诗原文以及翻译
+                <end.txt.bak>#以上文件的副本
+                <postcredits.txt>#终末之诗及演职员表后的那段寄语
+                <splashes.js>#向下兼容的闪烁标语（停止更新）
+                <splashes.txt>#主界面闪烁的黄色的沙雕文本（闪烁标语）
+
+"><pre> <span class="pl-c1">&lt;</span><span class="pl-c1">ROOT</span><span class="pl-c1">&gt;</span>
+    <span class="pl-c1">&lt;</span><span class="pl-s1">pack</span>.<span class="pl-c1">mcmeta</span><span class="pl-c1">&gt;</span><span class="pl-c">#资源包元文件，删除将导致资源包不可用</span>
+    [<span class="pl-s1">assets</span>]
+        [<span class="pl-s1">bedrockify</span>]<span class="pl-c">#兼容Bedrockify的模块</span>
+            [<span class="pl-s1">lang</span>]<span class="pl-s1"></span>
+                <span class="pl-c1">&lt;</span><span class="pl-s1">zh_cn</span>.<span class="pl-c1">json</span><span class="pl-c1">&gt;</span>
+        [<span class="pl-s1">iris</span>]
+            [<span class="pl-s1">lang</span>]<span class="pl-s1"></span>
+                <span class="pl-c1">&lt;</span><span class="pl-s1">zh_cn</span>.<span class="pl-c1">json</span><span class="pl-c1">&gt;</span>
+        [<span class="pl-s1">sodium</span>]
+            [<span class="pl-s1">lang</span>]
+                <span class="pl-c1">&lt;</span><span class="pl-s1">zh_cn</span>.<span class="pl-c1">json</span><span class="pl-c1">&gt;</span>
+        [<span class="pl-s1">minecraft</span>]<span class="pl-c">#原版兼容Minecraft的模块</span>
+            [<span class="pl-s1">lang</span>]<span class="pl-c">#语言文件</span>
+                <span class="pl-c1">*</span><span class="pl-c1">&lt;</span><span class="pl-s1">en_us</span>.<span class="pl-c1">json</span><span class="pl-c1">&gt;</span><span class="pl-c">#英文原版语言文件（可能过时）</span>
+                <span class="pl-c1">&lt;</span><span class="pl-s1">zh_cn</span>.<span class="pl-c1">json</span><span class="pl-c1">&gt;</span><span class="pl-c">#沙雕翻译包核心——中文语言文件</span>
+                <span class="pl-c1">*</span><span class="pl-c1">&lt;</span><span class="pl-s1">zh_cn</span><span class="pl-c1">-</span><span class="pl-c1">233.j</span><span class="pl-s1">son</span><span class="pl-c1">&gt;</span><span class="pl-c">#旧版社区语言文件，未翻译完</span>
+            [<span class="pl-s1">texts</span>]<span class="pl-c">#通用文本文件（例如终末之诗和演职员表）</span>
+                <span class="pl-c1">&lt;</span><span class="pl-s1">credits</span>.<span class="pl-c1">json</span><span class="pl-c1">&gt;</span><span class="pl-c">#现在的演职员表</span>
+                <span class="pl-c1">&lt;</span><span class="pl-s1">credits</span>.<span class="pl-c1">txt</span><span class="pl-c1">&gt;</span><span class="pl-c">#为向下兼容打造的旧版演职员表（停止更新）</span>
+                <span class="pl-c1">&lt;</span><span class="pl-s1">end</span>.<span class="pl-c1">txt</span><span class="pl-c1">&gt;</span><span class="pl-c">#终末之诗原文以及翻译</span>
+                <span class="pl-c1">&lt;</span><span class="pl-s1">end</span>.<span class="pl-c1">txt</span>.<span class="pl-c1">bak</span><span class="pl-c1">&gt;</span><span class="pl-c">#以上文件的副本</span>
+                <span class="pl-c1">&lt;</span><span class="pl-s1">postcredits</span>.<span class="pl-c1">txt</span><span class="pl-c1">&gt;</span><span class="pl-c">#终末之诗及演职员表后的那段寄语</span>
+                <span class="pl-c1">&lt;</span><span class="pl-s1">splashes</span>.<span class="pl-c1">js</span><span class="pl-c1">&gt;</span><span class="pl-c">#向下兼容的闪烁标语（停止更新）</span>
+                <span class="pl-c1">&lt;</span><span class="pl-s1">splashes</span>.<span class="pl-c1">txt</span><span class="pl-c1">&gt;</span><span class="pl-c">#主界面闪烁的黄色的沙雕文本（闪烁标语）</span>
+</pre></div>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-用法" dir="auto">用法</h3></div>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-modrinth版本下载推荐" dir="auto">Modrinth版本下载（推荐）</h4></div>
+<p dir="auto">如果您的启动器自带从Modrinth检索资源包的功能，您可以直接搜索"Stupid MC"，之后按照启动器的说明安装即可。</p>
+<p dir="auto">如果您的启动器不带有从Modrinth检索资源包的功能，您可以通过<a target="_blank" href="https://modrinth.com/resourcepack/stupid-mc-translate-chn" rel="nofollow noopener">此链接</a>进行下载，Modrinth的zip无需解压，直接放在资源包文件夹即可使用。</p>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-git版本下载" dir="auto">git版本下载</h4></div>
+<p dir="auto">在<a target="_blank" rel="noopener" href="https://github.com/EastCation/StupidMC-Translate/releases">这里下载发行版</a>，拿到压缩包后将里面的&lt;StupidMC-Translate-版本&gt;放到你的版本的[resourcespacks]文件夹下，之后在Minecraft的资源包选取界面应该就可以看到，加载在最上面即可（本包无纹理改动功能，请放心使用）</p>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-使用模组进行更新实验性" dir="auto">使用模组进行更新（实验性）</h4></div>
+<blockquote>
+<p dir="auto">此功能正在开发，请稍后回来查看</p>
+</blockquote>
+<p dir="auto">您可以下载“StupidMC Updater”模组来保持翻译的最新版本</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-与其他资源包的反应" dir="auto">与其他资源包的反应</h3></div>
+<p dir="auto">本资源包可与梗体中文资源包合并使用；但在使用前请确保您的梗体中文资源包启用了<em>兼容模式</em>且此资源包在最顶端，否则您将只能看到梗体中文的翻译。</p>
+<p dir="auto">本资源包建议配合<a target="_blank" href="https://starmoe-my.sharepoint.com/:f:/g/personal/starmoe_starmoe_com_mp/EvBq1wLCheJPiRnwIoZheEoB0HmMHYtBppgRUlmbveV69A?e=tElcnX" rel="nofollow noopener">沙雕附加包</a>使用，否则可能会少了很多乐趣。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-如何贡献" dir="auto">如何贡献</h3></div>
+<p dir="auto">您需要Fork或者Git这个仓库，之后在本地创作您的杰作，如果您认为已经创作完毕，提交PR即可</p>
+<p dir="auto">如果PR出现了冲突，我们首先会遵循“先来后到”原则，如果后者有比前者更为优质的翻译，我们将会考虑后者而不是前者。</p>
+<p dir="auto">如果您对此资源包有任何疑问，欢迎开issue与我们一起讨论。</p>
+<p dir="auto">如果是涉及到个人隐私，您也可以发送邮件到<a href="mailto:starmoe@starmoe.com.mp">starmoe@starmoe.com.mp</a>，我们会尽全力解决。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-开源许可" dir="auto">开源许可</h3></div>
+<p dir="auto">本翻译包使用<a target="_blank" rel="noopener" href="https://github.com/EastCation/StupidMC-Translate/blob/main/LICENSE">GNU GPLv3</a>许可条款进行许可.</p>
+</article></div>
   
   
 </article>

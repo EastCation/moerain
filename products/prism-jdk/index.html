@@ -13,7 +13,7 @@
   
   <link rel="stylesheet" href="/quadimension/theme.css">
   <script src="/quadimension/theme.js" defer></script>
-<meta name="generator" content="Hexo 8.1.2"></head>
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/product-readmes.css"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
 <body>
   <a class="skip-link" href="#main-content">跳到正文</a>
   
@@ -97,7 +97,539 @@
 <ul>
 <li><a target="_blank" rel="noopener" href="https://github.com/EastCation/PRISM-JDK">GitHub 仓库</a></li>
 </ul>
-</div>
+
+<article class="product-readme" aria-label="项目 README"><p class="product-readme-origin"><a target="_blank" rel="noopener" href="https://github.com/EastCation/PRISM-JDK/blob/main/README.md">在 GitHub 查看 README</a></p><div class="markdown-heading" dir="auto"><h2 id="user-content-prism-mcjdk" dir="auto">PRISM-MCJDK</h2></div>
+<p dir="auto">PRISM-MCJDK 是面向 Minecraft 模组客户端的 OpenJDK 21 定制发行版，发行商为 <strong>MoeRain Software Developments</strong>。</p>
+<p dir="auto">这不是简单重打包的通用 JDK，而是针对 Minecraft 模组客户端做了默认值、启动体验和 Profile/JIT 缓存设计的发行版。本 README 依据测试实例的 <code>latest.log</code> 整理。该日志时间为 <strong>2026-11-10 00:14:42 至 00:25:53</strong>，实际由本 JDK 启动并进入单人世界 <code>模组测试</code>，退出时正常保存，没有 JVM 崩溃。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-这是什么" dir="auto">这是什么</h3></div>
+<p dir="auto">PRISM-MCJDK 的目标不是替代通用 JDK，而是让 Minecraft 模组客户端“开箱即用”：</p>
+<ul dir="auto">
+<li>默认 JIT 阈值、代码缓存、Windows 计时器精度、Integer 自动装箱缓存按 MC 场景调整</li>
+<li>内置方法 Profile 记录与 MC Native Cache（持久化 JIT 缓存，实验性）</li>
+<li>客户端启动时自带“正在优化 Java”Swing 进度窗口</li>
+<li>可选内置控制台：实时日志、堆内存、退出/崩溃后保存日志</li>
+<li>针对大型 NeoForge 整合包验证：Sodium、Lithium、Iris、Create、Mekanism、AE2 等</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-与其他-jdk-的对比" dir="auto">与其他 JDK 的对比</h3></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>PRISM-MCJDK</th>
+<th>Adoptium Temurin</th>
+<th>Azul Zulu</th>
+<th>IBM Semeru</th>
+<th>OpenJDK 参考实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>虚拟机</td>
+<td>HotSpot</td>
+<td>HotSpot</td>
+<td>HotSpot</td>
+<td>OpenJ9</td>
+<td>HotSpot</td>
+</tr>
+<tr>
+<td>定位</td>
+<td>Minecraft 模组客户端</td>
+<td>通用/社区 LTS</td>
+<td>通用/企业</td>
+<td>云原生/低内存</td>
+<td>参考实现</td>
+</tr>
+<tr>
+<td>MC 专用默认值</td>
+<td><strong>有</strong></td>
+<td>无</td>
+<td>无</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>JIT / CodeCache 调优</td>
+<td><strong>有</strong></td>
+<td>无</td>
+<td>无</td>
+<td>OpenJ9 自有 JIT</td>
+<td>无</td>
+</tr>
+<tr>
+<td>Profile / 持久化 JIT 缓存</td>
+<td><strong>内置（实验性）</strong></td>
+<td>无</td>
+<td>ReadyNow（商业）</td>
+<td>Shared Classes / AOT</td>
+<td>无</td>
+</tr>
+<tr>
+<td>启动进度 / 控制台</td>
+<td><strong>内置</strong></td>
+<td>无</td>
+<td>无</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>Windows 计时器优化</td>
+<td><strong>有</strong></td>
+<td>无</td>
+<td>无</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>安全更新 / LTS</td>
+<td>目前基于 21+35，未跟踪 21.0.x</td>
+<td>有</td>
+<td>有</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>平台覆盖</td>
+<td>Windows x64（当前验证）</td>
+<td>多平台</td>
+<td>多平台</td>
+<td>多平台</td>
+<td>多平台</td>
+</tr>
+<tr>
+<td>商业支持</td>
+<td>无</td>
+<td>社区/商业</td>
+<td>有</td>
+<td>有</td>
+<td>无</td>
+</tr>
+<tr>
+<td>最佳用途</td>
+<td>MC 整合包 / 客户端</td>
+<td>通用生产</td>
+<td>企业/多平台</td>
+<td>低内存/云</td>
+<td>参考/构建基础</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">说明：Zulu 的 ReadyNow 属于商业特性；Semeru 的 OpenJ9 与 HotSpot 在 GC、JIT 和 JNI 行为上不同，部分模组/Agent 可能需要额外适配；OpenJDK 24+ 的 Leyden/AOT 属于后续版本，不在 21 基线内。</p>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-主要优点" dir="auto">主要优点</h4></div>
+<ol dir="auto">
+<li><strong>开箱即用的 MC 默认值</strong>：Tier3/4 编译阈值更低、CodeCache 512M、<code>ForceTimeHighResolution=true</code>、<code>AutoBoxCacheMax=131072</code>，减少大型整合包的预热和定时器抖动。</li>
+<li><strong>面向 MC 的 Profile / AOT 路线</strong>：已内置方法 Profile 记录和 Native Cache 框架，后续可做 profile-guided JIT 与持久化机器码缓存；通用 JDK 通常不提供这类能力。</li>
+<li><strong>启动体验</strong>：客户端启动自动显示进度窗口；可选控制台直接查看日志、堆内存，并在退出/崩溃后保存日志。</li>
+<li><strong>实测大型整合包</strong>：在 79 个 mod jar、142 个日志 mod 文件（含 JarJar）、NeoForge 21.1.265 的实例上完成启动、进入世界、保存退出。</li>
+<li><strong>Windows 构建链适配</strong>：支持 VS 2026/v145，修复 MSYS2 make 识别、gawk 5.3 正则和中文 <code>/showIncludes</code> 依赖生成问题。</li>
+<li><strong>品牌与可维护性</strong>：发行商、启动器 RC 名称、崩溃报告中的 VM 名称均为 PRISM-MCJDK，便于区分和定位问题。</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-缺点与限制" dir="auto">缺点与限制</h4></div>
+<ol dir="auto">
+<li><strong>安全更新节奏</strong>：当前基于 OpenJDK 21+35，尚未跟踪 21.0.x 安全补丁；公网服务器或高安全要求场景应优先 Temurin/Zulu/Semeru 的最新 LTS。</li>
+<li><strong>Native Cache 仍属实验性</strong>：<code>MCNativeCacheMode=restore</code> 会恢复机器码，但 inline cache / runtime stub 等场景尚未完全稳定，生产环境不要开启。</li>
+<li><strong>Profile 子系统处于第一阶段</strong>：目前主要完成记录/加载/查询，尚未把 Profile 回灌到 <code>MethodData</code> 实现完整的 profile-guided JIT。</li>
+<li><strong>平台覆盖有限</strong>：当前只验证 Windows x64；Linux/macOS/ARM 需要单独构建和测试。</li>
+<li><strong>没有 TCK/正式认证</strong>：属于自定义发行版，未做完整 JCK/TCK，模组兼容性目前只在单一整合包上验证。</li>
+<li><strong>自定义默认值可能带来行为差异</strong>：例如扩大 Integer 缓存会改变部分 <code>==</code> 身份语义；虽然符合规范，但极端依赖对象身份的代码需要回归测试。</li>
+<li><strong>内置 Swing UI 依赖 java.desktop 与图形环境</strong>：无头服务器应避免启用；控制台本身是可选参数，进度窗口只在客户端启动目标下自动出现。</li>
+</ol>
+<p dir="auto"><strong>结论</strong>：通用生产环境、公网服务器或需要长期安全更新的场景，优先选择 Temurin / Zulu / Semeru 的最新 LTS；本地 Minecraft 模组客户端、尤其是大型 NeoForge 整合包，PRISM-MCJDK 的优势在于 MC 默认值、启动体验和 Profile / AOT 路线。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-验证结论" dir="auto">验证结论</h3></div>
+<p dir="auto">最新日志中的 JVM 信息：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="JVM identified as MoeRain Software Developments PRISM-MCJDK 64-Bit Server VM 21-internal-adhoc.Celestia.prismjdk
+ModLauncher 11.0.5+main.901c6ea8 starting: java version 21-internal by MoeRain Software Developments; OS Windows 11 arch amd64"><pre lang="text" class="notranslate"><code>JVM identified as MoeRain Software Developments PRISM-MCJDK 64-Bit Server VM 21-internal-adhoc.Celestia.prismjdk
+ModLauncher 11.0.5+main.901c6ea8 starting: java version 21-internal by MoeRain Software Developments; OS Windows 11 arch amd64
+</code></pre></div>
+<p dir="auto"><code>java -version</code>：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="PRISM-MCJDK version &quot;21-internal&quot; 2023-09-19
+PRISM-MCJDK Runtime Environment (build 21-internal-adhoc.Celestia.prismjdk)
+PRISM-MCJDK 64-Bit Server VM (build 21-internal-adhoc.Celestia.prismjdk, mixed mode, sharing)"><pre lang="text" class="notranslate"><code>PRISM-MCJDK version "21-internal" 2023-09-19
+PRISM-MCJDK Runtime Environment (build 21-internal-adhoc.Celestia.prismjdk)
+PRISM-MCJDK 64-Bit Server VM (build 21-internal-adhoc.Celestia.prismjdk, mixed mode, sharing)
+</code></pre></div>
+<p dir="auto">本次 PCL 启动使用的 Java 路径：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="F:\PRISMJDK\build\prism21-mcjdk\jdk\bin\java.exe"><pre lang="text" class="notranslate"><code>F:\PRISMJDK\build\prism21-mcjdk\jdk\bin\java.exe
+</code></pre></div>
+<p dir="auto">最终镜像路径：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="F:\PRISMJDK\build\prism21-mcjdk\images\jdk"><pre lang="text" class="notranslate"><code>F:\PRISMJDK\build\prism21-mcjdk\images\jdk
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-测试环境" dir="auto">测试环境</h3></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>AMD Ryzen 7 8845H，8 核 / 16 线程</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>32 GB DDR5-5600</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>NVIDIA GeForce RTX 4060 Laptop / AMD Radeon 780M</td>
+</tr>
+<tr>
+<td>系统</td>
+<td>Windows 11 amd64</td>
+</tr>
+<tr>
+<td>Minecraft</td>
+<td>1.21.1</td>
+</tr>
+<tr>
+<td>NeoForge</td>
+<td>21.1.265</td>
+</tr>
+<tr>
+<td>FML</td>
+<td>4.0.45</td>
+</tr>
+<tr>
+<td>ModLauncher</td>
+<td>11.0.5</td>
+</tr>
+<tr>
+<td>LWJGL</td>
+<td>3.3.3</td>
+</tr>
+<tr>
+<td>mods 目录</td>
+<td>79 个 jar</td>
+</tr>
+<tr>
+<td>日志发现 mod 文件</td>
+<td>142 个（含 JarJar / 内嵌依赖）</td>
+</tr>
+<tr>
+<td>日志发现 library 文件</td>
+<td>35 个</td>
+</tr>
+<tr>
+<td>Fabric-only 跳过</td>
+<td>4 个</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">主要性能/内容模组包括 Sodium 0.8.13、Lithium 0.15.4、Iris 1.8.14、Create 6.0.10、Mekanism 10.7.19.85、AE2 19.2.18、JEI 19.70.0.467、Xaero 地图、Touhou Little Maid、Sable、Flywheel 等。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-启动时间线latestlog" dir="auto">启动时间线（latest.log）</h3></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>日志时间</th>
+<th>相对启动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ModLauncher 启动</td>
+<td>00:14:42.871</td>
+<td>0.0 s</td>
+</tr>
+<tr>
+<td>Datafixer 优化完成（866 ms）</td>
+<td>00:15:20.816</td>
+<td>37.9 s</td>
+</tr>
+<tr>
+<td>LWJGL Backend 初始化</td>
+<td>00:15:44.656</td>
+<td>61.8 s</td>
+</tr>
+<tr>
+<td>Reloading ResourceManager</td>
+<td>00:17:01.272</td>
+<td>138.4 s</td>
+</tr>
+<tr>
+<td>Sound engine started</td>
+<td>00:17:42.891</td>
+<td>180.0 s</td>
+</tr>
+<tr>
+<td>启动集成服务器</td>
+<td>00:18:22.547</td>
+<td>219.7 s</td>
+</tr>
+<tr>
+<td>世界加载完成（Time elapsed 1076 ms）</td>
+<td>00:18:27.624</td>
+<td>224.8 s</td>
+</tr>
+<tr>
+<td>玩家登录世界</td>
+<td>00:18:41.335</td>
+<td>238.5 s</td>
+</tr>
+<tr>
+<td>退出并保存</td>
+<td>00:25:53.834</td>
+<td>671.0 s</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">会话总时长约 <strong>11 分 11 秒</strong>。以上时间包含完整模组加载、资源重载和世界加载，不是受控微基准。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-同实例不同-jdk-的历史表现" dir="auto">同实例不同 JDK 的历史表现</h3></div>
+<p dir="auto">测试实例在历史上使用过多个 JDK。下表来自实例 <code>logs/20*.log.gz</code> 中仍保留的日志，按 JDK 分组取中位数。<strong>注意：这些样本跨越数月，mod 版本、JVM 参数、堆大小和世界状态都发生过变化，不是受控 A/B。</strong></p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>JDK</th>
+<th align="right">样本数</th>
+<th align="right">资源重载中位数</th>
+<th align="right">Sound 中位数</th>
+<th align="right">登录中位数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRISM-MCJDK 21-internal</td>
+<td align="right">6（其中 3 条有资源重载）</td>
+<td align="right">61.1 s</td>
+<td align="right">88.2 s</td>
+<td align="right">123.9 s（仅 1 条）</td>
+</tr>
+<tr>
+<td>Zulu 21.0.10+7-LTS</td>
+<td align="right">11</td>
+<td align="right">43.1 s</td>
+<td align="right">58.2 s</td>
+<td align="right">113.8 s</td>
+</tr>
+<tr>
+<td>Temurin 25.0.4.1+1-LTS</td>
+<td align="right">11</td>
+<td align="right">49.1 s</td>
+<td align="right">75.0 s</td>
+<td align="right">143.0 s</td>
+</tr>
+<tr>
+<td>JetBrains OpenJDK 21.0.6+8</td>
+<td align="right">47</td>
+<td align="right">38.1 s</td>
+<td align="right">51.0 s</td>
+<td align="right">100.6 s</td>
+</tr>
+<tr>
+<td>Oracle OpenJDK 21+35</td>
+<td align="right">18</td>
+<td align="right">40.0 s</td>
+<td align="right">53.6 s</td>
+<td align="right">96.6 s</td>
+</tr>
+<tr>
+<td>IBM Semeru OpenJ9 25.0.2</td>
+<td align="right">2</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">说明：JetBrains / Oracle / Temurin / Semeru 的样本主要来自 2026 年 6–10 月，当时的模组数量和版本与 11 月不同，因此中位数更低不代表它们在当前整合包上一定更快。Semeru 只找到 2 条日志，未形成有效的启动样本。</p>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-同日近似对比2026-11-09" dir="auto">同日近似对比（2026-11-09）</h4></div>
+<p dir="auto">为了尽量减少模组版本差异，下面取同一天晚间、同一实例的完整启动样本：</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>JDK</th>
+<th align="right">资源重载</th>
+<th align="right">Sound engine</th>
+<th align="right">玩家登录</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17:50</td>
+<td>PRISM-MCJDK</td>
+<td align="right">60.3 s</td>
+<td align="right">88.7 s</td>
+<td align="right">—</td>
+<td>未进入世界</td>
+</tr>
+<tr>
+<td>19:52</td>
+<td>PRISM-MCJDK</td>
+<td align="right">61.1 s</td>
+<td align="right">81.5 s</td>
+<td align="right">123.9 s</td>
+<td>未开启控制台</td>
+</tr>
+<tr>
+<td>23:06</td>
+<td>Zulu 21.0.10+7</td>
+<td align="right">51.4 s</td>
+<td align="right">76.8 s</td>
+<td align="right">121.7 s</td>
+<td>同日 Zulu 参考</td>
+</tr>
+<tr>
+<td>00:14（次日）</td>
+<td>PRISM-MCJDK</td>
+<td align="right">138.4 s</td>
+<td align="right">180.0 s</td>
+<td align="right">238.5 s</td>
+<td><strong>内置控制台开启</strong></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">结论：</p>
+<ul dir="auto">
+<li>PRISM-MCJDK 在<strong>未开启控制台</strong>时，资源重载比同日 Zulu 21 慢约 10 秒，但玩家登录时间接近（123.9 s vs 121.7 s），整体属于同一量级。</li>
+<li>开启内置控制台后，启动明显变慢（资源重载约 138 s，登录约 238 s）。控制台会捕获并显示全部 stdout/stderr，适合排查问题，不建议日常游玩常开。</li>
+<li>Zulu / Temurin / JetBrains / Oracle 的历史中位数只能作为参考；它们多数来自更早、更小的模组集合，不能直接证明在当前 79-mod 整合包上更快。</li>
+<li>这些数字都包含模组加载、资源重载和世界加载，且受磁盘缓存、后台负载、世界大小影响，不是严格的 JMH / 受控基准。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-本次运行的核心-jvm-参数" dir="auto">本次运行的核心 JVM 参数</h3></div>
+<p dir="auto">来自 PCL 日志 <code>F:\PCL2\PCL\Log1.txt</code> 的最近一次启动：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="-XX:+UseG1GC
+-XX:+ParallelRefProcEnabled
+-XX:MaxGCPauseMillis=100
+-XX:+UnlockExperimentalVMOptions
+-XX:G1NewSizePercent=20
+-XX:G1ReservePercent=20
+-XX:InitiatingHeapOccupancyPercent=15
+-XX:G1HeapRegionSize=16M
+-Xmx10240m
+-Dlog4j2.formatMsgNoLookups=true
+-Dstdout.encoding=utf-8
+-Dstderr.encoding=utf-8
+-Dprism.launch.console=true"><pre lang="text" class="notranslate"><code>-XX:+UseG1GC
+-XX:+ParallelRefProcEnabled
+-XX:MaxGCPauseMillis=100
+-XX:+UnlockExperimentalVMOptions
+-XX:G1NewSizePercent=20
+-XX:G1ReservePercent=20
+-XX:InitiatingHeapOccupancyPercent=15
+-XX:G1HeapRegionSize=16M
+-Xmx10240m
+-Dlog4j2.formatMsgNoLookups=true
+-Dstdout.encoding=utf-8
+-Dstderr.encoding=utf-8
+-Dprism.launch.console=true
+</code></pre></div>
+<p dir="auto">其中 <code>-Dprism.launch.console=true</code> 是 PRISM-MCJDK 内置控制台开关；<code>--launchTarget forgeclient</code> 会自动触发内置的“正在优化 Java”启动进度窗口，不需要额外参数。</p>
+<p dir="auto">说明：上面的 G1 参数来自测试实例的版本 JSON / PCL，不是 PRISM-MCJDK 硬编码的默认值；PRISM-MCJDK 自身负责的是 JIT、CodeCache、Windows 计时器和自动装箱缓存等默认值。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-jdk-内置优化与功能" dir="auto">JDK 内置优化与功能</h3></div>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-运行时与-jit-默认值" dir="auto">运行时与 JIT 默认值</h4></div>
+<p dir="auto">以下是 PRISM-MCJDK 相对通用 OpenJDK 的主要默认差异：</p>
+<ul dir="auto">
+<li><code>Tier3CompileThreshold</code>：2000 → 1000</li>
+<li><code>Tier4InvocationThreshold</code>：5000 → 3000</li>
+<li><code>Tier4CompileThreshold</code>：15000 → 8000</li>
+<li><code>Tier3BackEdgeThreshold</code>：60000 → 30000</li>
+<li><code>Tier4BackEdgeThreshold</code>：40000 → 20000</li>
+<li><code>ReservedCodeCacheSize</code>：240M → 512M（64 位 tiered）</li>
+<li><code>ForceTimeHighResolution</code>：false → true</li>
+<li><code>AutoBoxCacheMax</code>：128 → 131072</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-profile-子系统" dir="auto">Profile 子系统</h4></div>
+<p dir="auto">新增 <code>-XX:+MCProfile</code> 系列参数，用于记录和复用方法热度：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="-XX:+MCProfile
+-XX:MCProfilePath=<profile 文件>
+-XX:MCProfileMode=off|record|use|both|auto
+-XX:+MCProfileVerbose"><pre lang="text" class="notranslate"><code>-XX:+MCProfile
+-XX:MCProfilePath=&lt;profile 文件&gt;
+-XX:MCProfileMode=off|record|use|both|auto
+-XX:+MCProfileVerbose
+</code></pre></div>
+<p dir="auto">Profile 文件记录方法身份、字节码指纹、invocation/backedge 计数、最高编译级别和 code size。本地基准测试中可导出约 3400 个活跃方法。</p>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-mc-native-cache" dir="auto">MC Native Cache</h4></div>
+<p dir="auto">新增 <code>-XX:+MCNativeCache</code> 系列参数：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="-XX:+MCNativeCache
+-XX:MCNativeCachePath=<cache 文件>
+-XX:MCNativeCacheMode=off|record|use|both|auto|restore
+-XX:+MCNativeCacheVerbose"><pre lang="text" class="notranslate"><code>-XX:+MCNativeCache
+-XX:MCNativeCachePath=&lt;cache 文件&gt;
+-XX:MCNativeCacheMode=off|record|use|both|auto|restore
+-XX:+MCNativeCacheVerbose
+</code></pre></div>
+<p dir="auto">当前 <code>record</code> / <code>use</code> / <code>both</code> 安全可用；<code>restore</code> 会尝试恢复 nmethod 机器码，但仍属于实验功能，<strong>不要在生产整合包中开启</strong>。</p>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-内置启动界面" dir="auto">内置启动界面</h4></div>
+<ul dir="auto">
+<li>客户端启动时自动显示“正在优化 Java...”Swing 进度窗口</li>
+<li>窗口不可关闭，进度完成后自动关闭</li>
+<li>触发条件：<code>--launchTarget ...client</code>，或显式 <code>-Dprism.launch.ui=true</code></li>
+</ul>
+<div class="markdown-heading" dir="auto"><h4 id="user-content-内置控制台" dir="auto">内置控制台</h4></div>
+<p dir="auto">启用方式：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="-Dprism.launch.console=true"><pre lang="text" class="notranslate"><code>-Dprism.launch.console=true
+</code></pre></div>
+<p dir="auto">功能：</p>
+<ul dir="auto">
+<li>捕获 <code>System.out</code> / <code>System.err</code> 并显示在 Swing 控制台</li>
+<li>状态栏显示 PID、Java 堆内存、运行时长</li>
+<li>“保存日志”按钮</li>
+<li>正常退出时询问保存日志或直接关闭</li>
+<li><code>System.exit</code> / JVM 关闭时由 shutdown hook 自动保存到<br>
+<code>%LOCALAPPDATA%\PRISM-MCJDK\logs\game-&lt;时间&gt;.log</code></li>
+<li>保存时附加游戏目录下的 <code>logs/latest.log</code></li>
+</ul>
+<p dir="auto">可选自动化参数：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="-Dprism.console.autoclose=true
+-Dprism.console.log=D:\logs\mc.log"><pre lang="text" class="notranslate"><code>-Dprism.console.autoclose=true
+-Dprism.console.log=D:\logs\mc.log
+</code></pre></div>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-日志中的已知问题" dir="auto">日志中的已知问题</h3></div>
+<p dir="auto">这些是测试实例的 <strong>mod / 资源兼容性问题</strong>，不是 JVM 崩溃：</p>
+<ul dir="auto">
+<li>4 个 Fabric-only jar 被 NeoForge 跳过：<code>litematica-fabric</code>、<code>fabric-language-kotlin</code>、<code>linuxssh</code>、<code>malilib-fabric</code></li>
+<li><code>Model loader 'athena:athena' not found</code> 出现 3 次</li>
+<li>Sable 报告未知方块 <code>copycats:copycat_catwalk</code>（4 次）</li>
+<li>Touhou Little Maid 的 YSM 属性解析失败（2 次）</li>
+<li>Railways 的战利品表引用 Quark / Nature's Spirit 注册键失败</li>
+<li><code>Unknown variable: BIOME_PALE_GARDEN</code>（2 次）</li>
+<li>SSL handshake 失败（3 次，网络原因）</li>
+</ul>
+<p dir="auto">本次 <code>latest.log</code>：</p>
+<ul dir="auto">
+<li><code>ERROR</code> 行 329 条，<code>WARN</code> 行 1247 条，绝大多数来自 mod 资源与兼容性</li>
+<li><code>OutOfMemory</code>：0</li>
+<li>未发现 PRISM-MCJDK 产生的 <code>hs_err</code> 文件</li>
+</ul>
+<p dir="auto">实例目录中 2026-11-02 至 2026-11-04 的旧 <code>hs_err_pid*.log</code> 来自 Zulu / Temurin JDK，不是本 JDK。</p>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-构建" dir="auto">构建</h3></div>
+<p dir="auto">源码基线：OpenJDK 21+35（2023-09-19）。构建配置名：<code>prism21-mcjdk</code>。</p>
+<p dir="auto">关键配置参数：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="--with-vendor-name='MoeRain Software Developments'
+--with-jdk-rc-name=PRISM-MCJDK
+--with-toolchain-version=2026
+--with-freetype=bundled"><pre lang="text" class="notranslate"><code>--with-vendor-name='MoeRain Software Developments'
+--with-jdk-rc-name=PRISM-MCJDK
+--with-toolchain-version=2026
+--with-freetype=bundled
+</code></pre></div>
+<p dir="auto">在 MSYS2 中构建：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="make CONF=prism21-mcjdk images JOBS=4"><pre>make CONF=prism21-mcjdk images JOBS=4</pre></div>
+<p dir="auto">构建链补丁包括：</p>
+<ul dir="auto">
+<li>VS 2026 / v145 工具链支持</li>
+<li>MSYS2 <code>msys</code> / <code>cygwin</code> make 标识兼容</li>
+<li>gawk 5.3 对 <code>??_7</code> 正则的修复</li>
+<li>MSVC 中文 <code>/showIncludes</code> 依赖文件生成修复</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-使用建议" dir="auto">使用建议</h3></div>
+<ol dir="auto">
+<li>PCL 中选择 Java：<code>F:\PRISMJDK\build\prism21-mcjdk\jdk\bin</code></li>
+<li>版本选择 NeoForge 1.21.1（本实例为 NeoForge 21.1.265）</li>
+<li>启动时会自动显示优化进度窗口</li>
+<li>需要游戏内控制台时，在 JVM 参数中加入：
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="-Dprism.launch.console=true"><pre lang="text" class="notranslate"><code>-Dprism.launch.console=true
+</code></pre></div>
+</li>
+<li>如需启用 Profile 或 Native Cache，请自行追加对应 <code>-XX</code> 参数；不要开启 <code>MCNativeCacheMode=restore</code></li>
+</ol>
+<div class="markdown-heading" dir="auto"><h3 id="user-content-许可" dir="auto">许可</h3></div>
+<p dir="auto">本项目基于 OpenJDK，遵循 GPLv2 + Classpath Exception。PRISM-MCJDK 的品牌与定制修改由 MoeRain Software Developments 维护。ART 相关内容仅借鉴架构与 Profile/编译器设计，未直接复制 ART 代码。</p>
+</article></div>
   
   
 </article>
