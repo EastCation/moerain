@@ -1,0 +1,36 @@
+menu:
+  - label: 首页
+    caption: Index
+    route: index
+  - label: 精选产品
+    caption: Featured
+    route: index
+    fragment: featured
+  - label: 产品目录
+    caption: Products
+    route: archive
+  - label: GitHub
+    caption: Repositories
+    url: https://github.com/EastCation?tab=repositories
+
+home:
+  featured:
+    title: 精选产品
+    caption: Featured
+    more_url: /products/
+  news:
+    title: 产品速览
+    caption: Catalog
+
+archive_title: 产品目录
+show_archive_categories: true
+show_post_dates: false
+show_post_navigation: false
+
+footer:
+  text: 萌雨社 · MoeRain Software Developments
+  links:
+    - label: GitHub
+      url: https://github.com/EastCation
+    - label: Quadimension 主题
+      url: https://github.com/EastCation/Hexo-Quadimension

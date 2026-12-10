@@ -1,0 +1,3 @@
+[submodule "themes/quadimension"]
+	path = themes/quadimension
+	url = https://github.com/EastCation/Hexo-Quadimension.git

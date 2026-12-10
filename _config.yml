@@ -1,0 +1,39 @@
+title: 萌雨社
+subtitle: 独立软件、复古计算与 Minecraft 创作
+description: 萌雨社的 GitHub 产品目录，收录模拟器、虚拟化工具、Minecraft 项目、音频软件及开发工具。
+author: 萌雨社
+language: zh-CN
+timezone: Asia/Shanghai
+
+url: https://main.moerain.cn
+root: /
+permalink: products/:title/
+pretty_urls:
+  trailing_index: false
+
+archive_dir: products
+category_dir: categories
+category_map:
+  模拟器与虚拟化: emulation
+  Minecraft: minecraft
+  音频与音游: audio
+  软件与主题: software
+
+index_generator:
+  per_page: 8
+archive_generator:
+  per_page: 0
+  yearly: false
+  monthly: false
+  order_by: title
+category_generator:
+  per_page: 0
+  order_by: title
+
+include:
+  - .nojekyll
+skip_render:
+  - projects.html
+  - baidu_verify_codeva-WIoDtXqAfC.html
+
+theme: quadimension
